@@ -286,7 +286,7 @@ write("download/whatstime/index.html", HEAD.format(description="Download WhatsTi
       + css + fill(page) + FOOTER)
 
 # Cena is free too: its download page also goes through the trial counter, as "cena".
-CENA_ZIP, CENA_SIZE = FREE_ZIPS["cena"], "1.0 MB"
+CENA_ZIP, CENA_SIZE = FREE_ZIPS["cena"], "1.7 MB"
 page = ((src / "free-cena.html").read_text().replace("{{APP}}", "Cena").replace("{{ICON}}", "{{CENA}}")
         .replace("{{TRIAL_URL}}", f"{TRIAL_COUNTER}cena?f={CENA_ZIP}")
         .replace("{{ZIP_NAME}}", CENA_ZIP).replace("{{SIZE}}", CENA_SIZE))
