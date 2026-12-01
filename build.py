@@ -226,7 +226,7 @@ pages = {
                           "Spin and Grabb together for 8 dollars, once. Both Mac apps with lifetime upgrades.",
                           "Spin and Grabb Bundle"),
     "privacy/index.html": ("privacy.html",
-                           "How Spoon Software handles your data in Spin, Grabb, Gist, ReelScroll, WhatsTime, Cena and on this website.",
+                           "How Spoon Software handles your data in Spin, Grabb, Gist, ReelScroll, Cena and on this website.",
                            "Privacy Policy · Spoon Software"),
 }
 for rel, (name, description, og_title) in pages.items():
