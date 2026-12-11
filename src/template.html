@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="facebook-domain-verification" content="1gtfl1ik5s4ryik4ktzvzjawohm730">
-<title>Spin, Grabb, Gist, ReelScroll and Cena</title>
+<title>Spin, Grabb, STLFix, Gist, ReelScroll and Cena</title>
 <style>
 /* Layout: Apple-style Mac app store page. Glass nav, centered hero, one section per app (copy + looping demo player + buy box), FAQ, footer */
 :root{
@@ -83,7 +83,7 @@ section[id],main[id]{scroll-margin-top:72px}
 .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px;text-align:center}
 /* six apps: full rows only, 6 across, 3 across, or 2 across on a phone */
 @media (min-width:560px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1024px){.apps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:1100px){.apps{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .app-tile{position:relative;overflow:hidden;background:var(--tile);border-radius:26px;padding:34px 18px 30px;min-height:268px;
   display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .app-tile:hover,.app-tile:focus-visible{text-decoration:none}
@@ -328,7 +328,42 @@ footer nav a{color:var(--ink-2)}
     </div>
   </section>
 
-  <section class="app" id="gist">
+  <section class="app" id="stlfix">
+    <div class="wrap">
+      <div class="app-card">
+        <div class="app-head">
+          <img class="ico" src="{{STLFIX}}" alt="STLFix icon" width="84" height="84">
+          <div><h2>STLFix</h2>
+          <p class="tagline">Repair STL files for 3D printing.</p></div>
+        </div>
+        <div class="copy">
+          <p class="what">STLFix finds the problems that make a slicer fail or print a model wrong. Drop an STL file on the window, click Repair, and save a clean copy. Your original file stays unchanged.</p>
+          <ul>
+            <li>Finds holes, naked and non manifold edges, flipped, duplicate and empty faces</li>
+            <li>Closes flat and curved holes and turns faces the right way</li>
+            <li>Compare the original and the repaired mesh in 3D, with wireframe and dimensions</li>
+            <li>Place the model on a 250 mm plate, then save it as a new STL</li>
+          </ul>
+          <p class="note">Everything runs on your Mac. Your models never leave it.</p>
+        </div>
+        <div class="player" data-video aria-label="Screen recording of STLFix repairing an STL file">
+          <video src="/media/stlfix-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        </div>
+        <div class="buy">
+          <div class="buy-actions">
+            <a class="pill" href="/download/stlfix/">Try free for 7 days</a>
+            <a class="pill ghost" href="https://buy.stripe.com/9B67sK2JS5u68wdeeD3AY06" aria-label="Buy STLFix for 5 dollars">Buy for <span>$5</span></a>
+          </div>
+          <div class="buy-meta">
+            <p class="req-inline"><b>macOS 26 + Apple silicon.</b></p>
+            <div class="terms"><span>Pay once</span><span>Lifetime upgrades</span><span>No in-app purchases</span><span>No subscriptions</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app rev" id="gist">
     <div class="wrap">
       <div class="app-card">
         <div class="app-head">
@@ -457,6 +492,7 @@ footer nav a{color:var(--ink-2)}
         <ul>
           <li><b>Spin:</b> macOS 26 or later, on a Mac with Apple silicon (M1 or later).</li>
           <li><b>Grabb:</b> macOS 15 or later, on a Mac with Apple silicon.</li>
+          <li><b>STLFix:</b> macOS 26 or later, on a Mac with Apple silicon.</li>
           <li><b>Gist:</b> macOS 26 or later, on a Mac with Apple silicon. Translation needs Apple Intelligence turned on in System Settings.</li>
           <li><b>ReelScroll:</b> macOS 13 or later, on Apple silicon or Intel.</li>
           <li><b>Cena:</b> macOS 26 or later, on a Mac with Apple silicon.</li>

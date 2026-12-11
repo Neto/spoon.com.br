@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the site from src/.
 
-src/template.html  -> index.html          (sales page: Spin, Grabb, Gist, ReelScroll and Cena)
+src/template.html  -> index.html          (sales page: Spin, Grabb, STLFix, Gist, ReelScroll and Cena)
 src/company.html   -> company/index.html  (Spoon Software home)
 src/privacy.html   -> privacy/index.html  (Privacy Policy)
 
@@ -24,7 +24,7 @@ def data_uri(name):
 
 ICONS = {"{{SPIN}}": data_uri("spin.png"), "{{Grabb}}": data_uri("grabb.png"), "{{GIST}}": data_uri("gist.png"),
          "{{REELSCROLL}}": data_uri("reelscroll.png"),
-         "{{CENA}}": data_uri("cena.png")}
+         "{{CENA}}": data_uri("cena.png"), "{{STLFIX}}": data_uri("stlfix.png")}
 
 
 def spoon_logo(size_class=""):
@@ -205,11 +205,12 @@ template = (src / "template.html").read_text()
 body = template.replace('<meta charset="utf-8">\n', "", 1)
 write("index.html", HEAD.format(
     description="Spin cleans up your Desktop in style. Grabb gets videos from anywhere. "
+                "STLFix repairs STL files for 3D printing. "
                 "Gist keeps only the article of a web page and shortens it, for free. "
                 "ReelScroll moves Instagram Reels on when a video ends, for free. "
                 "Cena saves your open apps and windows as scenes, for free. "
                 "Small Mac apps for simple tasks.",
-    og_title="Spin, Grabb, Gist, ReelScroll and Cena") + fill(body) + "\n")
+    og_title="Spin, Grabb, STLFix, Gist, ReelScroll and Cena") + fill(body) + "\n")
 
 # Shared base: colour tokens, type, links, layout and hero, plus the footer rules.
 style = template[template.index("<style>") + len("<style>"):template.index("</style>")]
@@ -220,13 +221,13 @@ css = "<style>\n" + base + footer_css + PAGE_CSS + "</style>\n"
 
 pages = {
     "company/index.html": ("company.html",
-                           "Spoon Software makes small Mac apps for simple tasks: Spin, Grabb, Gist, ReelScroll and Cena.",
+                           "Spoon Software makes small Mac apps for simple tasks: Spin, Grabb, STLFix, Gist, ReelScroll and Cena.",
                            "Spoon Software"),
     "bundle/index.html": ("bundle.html",
                           "Spin and Grabb together for 8 dollars, once. Both Mac apps with lifetime upgrades.",
                           "Spin and Grabb Bundle"),
     "privacy/index.html": ("privacy.html",
-                           "How Spoon Software handles your data in Spin, Grabb, Gist, ReelScroll, Cena and on this website.",
+                           "How Spoon Software handles your data in Spin, Grabb, STLFix, Gist, ReelScroll, Cena and on this website.",
                            "Privacy Policy · Spoon Software"),
 }
 for rel, (name, description, og_title) in pages.items():
@@ -252,8 +253,10 @@ for rel, (app, icon, zip_name, size) in DOWNLOADS.items():
 # The button goes through the license Worker, which counts trial downloads per app per day
 # (totals only) and sends the visitor on to the zip.
 trial = (src / "trial.html").read_text()
-for app, icon in (("Spin", "{{SPIN}}"), ("Grabb", "{{Grabb}}")):
-    zip_name, size = next((z, s) for a, _, z, s in DOWNLOADS.values() if a == app)
+# STLFix sells only through the license server, which shows the key and links back to this page.
+TRIAL_ONLY = {"STLFix": ("STLFix-1.3.zip", "3.0 MB")}
+for app, icon in (("Spin", "{{SPIN}}"), ("Grabb", "{{Grabb}}"), ("STLFix", "{{STLFIX}}")):
+    zip_name, size = TRIAL_ONLY.get(app) or next((z, s) for a, _, z, s in DOWNLOADS.values() if a == app)
     page = (trial.replace("{{APP}}", app).replace("{{ICON}}", icon)
             .replace("{{TRIAL_URL}}", f"{TRIAL_COUNTER}{app.lower()}?f={zip_name}")
             .replace("{{ZIP_NAME}}", zip_name).replace("{{SIZE}}", size))
