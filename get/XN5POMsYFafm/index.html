@@ -252,23 +252,28 @@ footer nav a{color:var(--ink-2)}
 .consent button{min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:980px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 </style>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
-  <p>With your OK, we use the Meta Pixel and the Reddit Pixel to measure our ads. <a href="/privacy/#website">Privacy Policy</a></p>
+  <p>With your OK, we use Google, the Meta Pixel and the Reddit Pixel to measure our ads. <a href="/privacy/#website">Privacy Policy</a></p>
   <div><button type="button" data-consent="no">Decline</button><button type="button" data-consent="yes">Accept</button></div>
 </div>
 <script>
 (function(){
-  var KEY="spoon-consent-2",PIXEL="1867919934360605",REDDIT="a2_k00cwevu8yrm",PURCHASE={content_name:"Grabb",value:5,currency:"USD"};
+  var KEY="spoon-consent-3",PIXEL="1867919934360605",REDDIT="a2_k00cwevu8yrm",GTM="GTM-NNHRK976",PURCHASE={content_name:"Grabb",value:5,currency:"USD"};
   var box=document.getElementById("consent"),loaded=false;
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function drop(k){try{localStorage.removeItem(k)}catch(e){}}
   function start(){
     if(loaded)return;loaded=true;
+    // Google Tag Manager, also only after consent. The container's Google tag counts the page view.
+    var dl=window.dataLayer=window.dataLayer||[];function gtag(){dl.push(arguments)}
+    gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});
+    dl.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+    var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtm.js?id="+GTM;document.head.appendChild(g);
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
     fbq("init",PIXEL);fbq("track","PageView");
     !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js";t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
     rdt("init",REDDIT);rdt("track","PageVisit");
-    if(PURCHASE){var done="spoon-purchase:"+location.pathname;if(!get(done)){put(done,"1");fbq("track","Purchase",PURCHASE);rdt("track","Purchase",{currency:PURCHASE.currency,value:PURCHASE.value,itemCount:1})}}
+    if(PURCHASE){var done="spoon-purchase:"+location.pathname;if(!get(done)){put(done,"1");dl.push({event:"purchase",value:PURCHASE.value,currency:PURCHASE.currency,content_name:PURCHASE.content_name,ecommerce:{value:PURCHASE.value,currency:PURCHASE.currency,items:[{item_name:PURCHASE.content_name,price:PURCHASE.value,quantity:1}]}});fbq("track","Purchase",PURCHASE);rdt("track","Purchase",{currency:PURCHASE.currency,value:PURCHASE.value,itemCount:1})}}
   }
   document.addEventListener("click",function(e){
     var t=e.target.closest&&e.target.closest("a,button");if(!t)return;
@@ -277,7 +282,7 @@ footer nav a{color:var(--ink-2)}
     if(t.id==="cookie-settings"){e.preventDefault();drop(KEY);box.hidden=false;return}
     if(loaded&&t.href&&t.href.indexOf("buy.stripe.com")>-1)fbq("track","InitiateCheckout",{content_name:t.getAttribute("aria-label")||t.textContent});
     // A trial download starts: lets the ads optimize for downloads, not only for link clicks.
-    if(loaded&&t.hasAttribute("data-trial")){fbq("track","StartTrial",{content_name:t.getAttribute("data-trial"),value:0,currency:"USD"});rdt("track","SignUp")}
+    if(loaded&&t.hasAttribute("data-trial")){fbq("track","StartTrial",{content_name:t.getAttribute("data-trial"),value:0,currency:"USD"});rdt("track","SignUp");window.dataLayer.push({event:"trial_download",app_name:t.getAttribute("data-trial")})}
     // A phone visitor sends the page to their Mac.
     if(loaded&&t.hasAttribute("data-send-link"))fbq("track","Lead",{content_name:document.title});
   });
