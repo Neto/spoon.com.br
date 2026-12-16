@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundOut User Manual · Spoon Software</title>
+<meta name="description" content="How to install and use SoundOut for Mac. One volume knob for every speaker.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b; --line:#d2d2d7; --soft:#f5f5f7; --brand:#c77700; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: -apple-system, "SF Pro Text", BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: var(--ink);
+  -webkit-font-smoothing: antialiased; font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 20mm 20mm 16mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: #fff; }
+.page:last-of-type { page-break-after: auto; break-after: auto; }
+.display { font-family: -apple-system, "SF Pro Display", BlinkMacSystemFont, sans-serif; }
+.eyebrow { font-size: 9pt; font-weight: 600; letter-spacing: .02em; color: var(--brand); margin: 0 0 3mm; }
+h1 { font-size: 30pt; line-height: 1.08; letter-spacing: -.025em; font-weight: 700; margin: 0 0 4mm; }
+h2 { font-size: 13pt; letter-spacing: -.01em; margin: 0 0 2mm; font-weight: 600; }
+p { margin: 0 0 3mm; }
+a { color: var(--brand); text-decoration: none; }
+.lead { font-size: 13pt; line-height: 1.45; color: var(--ink2); max-width: 150mm; margin-bottom: 8mm; }
+.muted { color: var(--ink2); }
+.foot { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--ink3); }
+.label { font-weight: 600; color: var(--ink); }
+.ui { font-weight: 600; color: var(--ink); }
+ol.steps { list-style: none; padding: 0; margin: 0 0 2mm; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding: 0 0 4mm 10mm; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: .2mm; width: 6.2mm; height: 6.2mm; border-radius: 50%;
+  background: var(--ink); color: #fff; font-size: 8.5pt; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+ol.steps li b { display: block; font-weight: 600; }
+ol.steps li span { color: var(--ink2); }
+.row { display: flex; gap: 10mm; align-items: flex-start; }
+.col { flex: 1; min-width: 0; }
+.cap { font-size: 8.5pt; color: var(--ink3); text-align: center; margin-top: 3mm; }
+.note { background: var(--soft); border-radius: 4mm; padding: 5mm 6mm; font-size: 9.5pt; color: var(--ink2); margin-bottom: 4mm; }
+.note b { color: var(--ink); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.card { background: var(--soft); border-radius: 5mm; padding: 6mm; }
+.card h2 { font-size: 11.5pt; }
+.card p { font-size: 9.5pt; color: var(--ink2); margin: 0; }
+.glyph { width: 10mm; height: 10mm; border-radius: 2.6mm; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 4mm; font-size: 10pt; }
+.shot { display: block; max-width: 100%; margin: 0 auto; border-radius: 2mm; }
+.stage { background: #0b0b0d; border-radius: 5mm; padding: 6mm; display: flex; justify-content: center; align-items: center; }
+.key { display: inline-block; border: .3mm solid var(--line); border-bottom-width: .6mm; border-radius: 1.2mm; padding: 0 1.4mm; font-size: 8.5pt; font-weight: 600; background: #fff; color: var(--ink); line-height: 1.5; }
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; justify-content: space-between; border-bottom: .3mm solid #e8e8ed; padding: 3.2mm 0; font-size: 11.5pt; }
+.toc li span:last-child { color: var(--ink3); }
+.cover { background: #000; color: #f5f5f7; display: flex; flex-direction: column; justify-content: space-between; padding: 26mm 22mm 18mm; }
+.cover .icon { width: 46mm; height: 46mm; margin: 0 0 0 -4mm; display: block; }
+.cover h1 { font-size: 58pt; letter-spacing: -.035em; margin: 6mm 0 2mm; color: #fff; }
+.cover .sub { font-size: 20pt; color: #a1a1a6; letter-spacing: -.01em; font-weight: 500; }
+.cover .tag { font-size: 13pt; color: #d2d2d7; margin-top: 8mm; max-width: 130mm; }
+.cover .meta { font-size: 9.5pt; color: #86868b; display: flex; justify-content: space-between; border-top: .3mm solid #333; padding-top: 5mm; }
+.cover .pills { display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 12mm; }
+.cover .pill { border: .3mm solid #3a3a3c; color: #d2d2d7; border-radius: 10mm; padding: 2mm 5mm; font-size: 9.5pt; }
+.cover .glow { position: absolute; width: 150mm; height: 150mm; right: -50mm; top: -40mm; border-radius: 50%;
+  background: radial-gradient(circle, #ff9f0a 0%, transparent 65%); opacity: .35; pointer-events: none; }
+.menuwrap { display: flex; flex-direction: column; align-items: center; }
+.menubar { box-sizing: border-box; display: flex; justify-content: flex-end; gap: 4mm; align-items: center; background: #dcdce2; border-radius: 2mm 2mm 0 0; padding: 1.6mm 4mm; font-size: 8.5pt; width: 78mm; }
+.menubar .sym { width: 6mm; height: 4.6mm; border-radius: 1mm; background: #1d1d1f; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 6.5pt; }
+.menu { box-sizing: border-box; width: 78mm; background: #f6f6f8; border-radius: 0 0 2.6mm 2.6mm; border: .3mm solid #c7c7cc; border-top: 0; padding: 1.6mm; font-size: 9.5pt; }
+.menu div { padding: 1.2mm 3mm; border-radius: 1.4mm; display: flex; justify-content: space-between; gap: 4mm; }
+.menu .dim { color: var(--ink3); }
+.menu hr { border: 0; border-top: .3mm solid #dcdce0; margin: 1.2mm 2mm; }
+.flist { background: #1c1c1e; border-radius: 3mm; padding: 3mm; color: #f5f5f7; font-size: 9pt; }
+.flist .it { display: flex; align-items: center; gap: 3mm; padding: 1.8mm 2mm; border-radius: 1.6mm; }
+.flist .it:nth-child(even) { background: #2a2a2d; }
+.flist .n { color: #8e8e93; width: 4mm; text-align: right; font-size: 8pt; }
+.flist .fd { width: 7mm; height: 5mm; border-radius: .8mm; flex: none; }
+.flist small { display: block; color: #8e8e93; font-size: 7.5pt; }
+.outro { background: #000; color: #f5f5f7; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.slogo-img { width: 62mm; height: 62mm; display: block; }
+.outro h1 { color: #fff; font-size: 34pt; margin: 10mm 0 2mm; }
+.outro p { color: #a1a1a6; font-size: 13pt; margin: 0 0 10mm; }
+.outro .url { font-size: 18pt; font-weight: 600; color: #fff; border: .4mm solid #3a3a3c; border-radius: 12mm; padding: 3mm 9mm; }
+.outro .mail { margin-top: 8mm; font-size: 10pt; color: #86868b; }
+.outro .foot { color: #6e6e73; }
+.slogo { --size: 60mm; --s: calc(var(--size) / 824); position: relative; width: var(--size); height: var(--size);
+  border-radius: calc(185 * var(--s)); background: linear-gradient(#292929, #0d0d0d);
+  box-shadow: inset 0 0 0 calc(3 * var(--s)) rgba(255,255,255,.08), 0 18px 28px rgba(0,0,0,.22); }
+.slogo .g { position: absolute; inset: 0; }
+.slogo .g1 { filter: blur(calc(18 * var(--s))); opacity: .9; }
+.slogo .g2 { filter: blur(calc(4 * var(--s))); }
+.slogo i { position: absolute; inset: 0; background: conic-gradient(from 200deg, #ff2d55, #af52de, #007aff, #32ade6, #34c759, #ffcc00, #ff9500, #ff2d55);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.slogo .core { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1.5; stroke-linejoin: round; }
+.bar-top { display: none; }
+@media screen {
+  body { background: #e8e8ed; padding: 0 0 16mm; }
+  .page { margin: 0 auto 8mm; box-shadow: 0 2mm 8mm rgba(0,0,0,.12); border-radius: 2mm; }
+  .bar-top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; max-width: 210mm; margin: 0 auto 6mm; padding: 4mm 0; background: rgba(232,232,237,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 10pt; }
+  .bar-top a { color: var(--ink); font-weight: 600; }
+  .bar-top .pdf { background: var(--ink); color: #fff; border-radius: 8mm; padding: 1.8mm 5mm; }
+}
+@media screen and (max-width: 820px) {
+  .bar-top { padding: 3mm 4mm; }
+  .page { zoom: 0.46; }
+}
+@media print { .bar-top { display: none !important; } }
+</style>
+</head>
+<body>
+<nav class="bar-top"><a href="/#soundout">‹ SoundOut on spoon.com.br</a><a class="pdf" href="SoundOut-User-Manual.pdf" download>Download PDF</a></nav>
+<section class="page cover">
+  <div class="glow"></div>
+  <div>
+    <img class="icon" src="img/soundout-icon.png" alt="SoundOut icon">
+    <h1 class="display">SoundOut</h1>
+    <div class="sub display">User Manual</div>
+    <div class="tag">One volume knob for every speaker.</div>
+    <div class="pills"><span class="pill">Mac app</span><span class="pill">Free</span><span class="pill">macOS 14.4</span></div>
+  </div>
+  <div class="meta"><span>Volume, equalizer and app volumes</span><span>Version 2.0.0 · December 2026</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Overview</p>
+  <h1 class="display">The volume keys work again.</h1>
+  <p class="lead">macOS cannot change the volume of many outputs, such as a USB audio interface or an HDMI or DisplayPort monitor. SoundOut plays your Mac on the device you pick, with its own volume. It lives in the menu bar.</p>
+  <div class="grid3" style="margin-bottom:10mm"><div class="card"><div class="glyph">◉</div><h2>Any output</h2><p>The volume keys work on every speaker, interface and monitor.</p></div><div class="card"><div class="glyph">≡</div><h2>Equalizer</h2><p>31 bands, bass, mid and treble, effects and four skins.</p></div><div class="card"><div class="glyph">▤</div><h2>App volumes</h2><p>A volume and a mute switch for each app.</p></div></div>
+  <h2 style="margin-bottom:2mm">In this manual</h2>
+  <ul class="toc"><li><span>Install SoundOut and BlackHole</span><span>3</span></li><li><span>Pick your speakers</span><span>4</span></li><li><span>The equalizer</span><span>5</span></li><li><span>App volumes and Spotify</span><span>6</span></li><li><span>Tips and help</span><span>7</span></li></ul>
+  <div class="foot"><span>SoundOut User Manual</span><span>2</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Get started</p>
+  <h1 class="display">Install SoundOut. It is free.</h1>
+  <p class="lead">No account, no key and no sign in. SoundOut also needs BlackHole, a free sound driver. You install it once.</p>
+  <div class="row"><div class="col"><ol class="steps"><li><b>Go to spoon.com.br on your Mac.</b><span>Find SoundOut and click the download button.</span></li><li><b>Open the file you downloaded.</b><span>Your Mac unzips it into <span class="ui">SoundOut.pkg</span>.</span></li><li><b>Double-click SoundOut.pkg.</b><span>Follow the installer, then open SoundOut from Applications.</span></li><li><b>Install BlackHole.</b><span>SoundOut asks for it. Click <span class="ui">Download BlackHole</span>, get <span class="ui">BlackHole 2ch</span> at existential.audio and open its installer. SoundOut then starts by itself.</span></li><li><b>Allow the microphone.</b><span>SoundOut reads BlackHole as an input to pass your sound to the speakers. The sound stays on your Mac.</span></li></ol></div><div class="col"><div class="note"><b>Why BlackHole?</b> SoundOut makes BlackHole the sound output of your Mac. It takes the sound from BlackHole, sets the volume and plays it on the device you pick. That is how the volume keys work on any output.</div><div class="note"><b>Requirements.</b> macOS 14.4 or later, on a Mac with Apple silicon.</div><div class="note"><b>Quit.</b> When you quit SoundOut, your Mac goes back to the output you picked.</div></div></div>
+  <div class="foot"><span>SoundOut User Manual</span><span>3</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Output</p>
+  <h1 class="display">Pick your speakers.</h1>
+  <p class="lead">Everything starts in the menu bar. Click the SoundOut icon.</p>
+  <div class="row"><div class="col"><div class="stage"><img class="shot" src="img/soundout-menu.png" style="width:100%" alt="The SoundOut menu"></div></div><div class="col"><ol class="steps"><li><b>Click Output.</b><span>Choose your speakers, audio interface or monitor. The second line of the menu shows where your Mac plays now.</span></li><li><b>Use the volume keys.</b><span>They change the volume of that device. The volume shows on screen as usual.</span></li><li><b>Restart Audio.</b><span>Press <span class="key">⌘</span> <span class="key">R</span> if you plug in a new device and the sound does not follow.</span></li></ol><p><span class="label">Launch at login.</span> <span class="muted">Keep it on, so the volume keys work from the start.</span></p><p><span class="label">Show in Dock.</span> <span class="muted">Turn it off to keep SoundOut only in the menu bar.</span></p></div></div>
+  <div class="foot"><span>SoundOut User Manual</span><span>4</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Equalizer</p>
+  <h1 class="display">Shape the sound.</h1>
+  <p class="lead">Click <span class="ui">Equalizer…</span> in the menu, or press <span class="key">⌘</span> <span class="key">E</span>.</p>
+  <img class="shot" src="img/soundout-equalizer.png" style="width:100%" alt="The SoundOut equalizer window">
+  <div class="row" style="margin-top:6mm"><div class="col"><p><span class="label">31 bands.</span> <span class="muted">Drag a slider, or drag across the frequency labels to select bands and move them together. The curve shows the result.</span></p><p><span class="label">Presets.</span> <span class="muted">Pick one from the menu, or click <span class="ui">Save Preset…</span> to keep your own. <span class="ui">Reset</span> goes back to flat.</span></p></div><div class="col"><p><span class="label">Volume, bass, mid, treble.</span> <span class="muted">Turn the knobs at the right. The V.U. meters show the level.</span></p><p><span class="label">Effects.</span> <span class="muted">De-Echo, room, compressor, width and balance, at the bottom. <span class="ui">Reset Effects</span> turns them off.</span></p></div></div>
+  <div class="foot"><span>SoundOut User Manual</span><span>5</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Apps and music</p>
+  <h1 class="display">A volume for each app.</h1>
+  <p class="lead">Click <span class="ui">App Volumes…</span> in the menu, or press <span class="key">⌥</span> <span class="key">⌘</span> <span class="key">V</span>.</p>
+  <div class="row"><div class="col"><img class="shot" src="img/soundout-apps.png" style="width:100%" alt="The App Volumes window"></div><div class="col"><ol class="steps"><li><b>Move the slider of an app.</b><span>Turn one app down without changing the rest.</span></li><li><b>Click the speaker to mute.</b><span>Click again to hear the app.</span></li><li><b>Allow system audio once.</b><span>macOS asks to let SoundOut record system audio. Turn it on in System Settings &gt; Privacy &amp; Security &gt; Screen &amp; System Audio Recording.</span></li></ol><p><span class="label">Reset All.</span> <span class="muted">Puts every app back at 100%.</span></p><p><span class="label">Spotify.</span> <span class="muted">When Spotify plays, the equalizer shows the cover with play, pause, previous and next. macOS asks once to let SoundOut control Spotify.</span></p></div></div>
+  <div class="foot"><span>SoundOut User Manual</span><span>6</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Tips and help</p>
+  <h1 class="display">Good to know.</h1>
+  <img class="shot" src="img/soundout-sixties.png" style="width:86%;margin-bottom:8mm" alt="The equalizer with the Sixties skin">
+  <div class="grid3" style="margin-bottom:6mm"><div class="card"><h2>Four skins</h2><p>Standard Dark, Standard Light, Sixties and Seventies. Pick one at the top of the equalizer.</p></div><div class="card"><h2>No sound?</h2><p>Check the output in the menu, then click Restart Audio. Make sure BlackHole is installed.</p></div><div class="card"><h2>X-Plane</h2><p>While X-Plane runs, its sound goes straight to your output device.</p></div></div>
+  <div class="note"><b>Your sound stays on your Mac.</b> SoundOut has no account and no analytics. To show a Spotify cover, it asks the public Spotify page of the song for the image.</div>
+  <div class="foot"><span>SoundOut User Manual</span><span>7</span></div>
+</section>
+<section class="page outro">
+  <img class="slogo-img" src="img/spoon-logo.png" alt="Spoon Software logo">
+  <h1 class="display">Spoon Software</h1>
+  <p>Small Mac apps for simple tasks.</p>
+  <a class="url" href="https://spoon.com.br">spoon.com.br</a>
+  <div class="mail">Questions about SoundOut: support@spoon.com.br</div>
+  <div class="foot"><span>SoundOut User Manual</span><span>8</span></div>
+</section>
+</body>
+</html>
