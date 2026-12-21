@@ -157,7 +157,8 @@ PAGE_CSS = """
 
 # Free apps: the buttons on the sales page download the zip at once, through the trial counter.
 TRIAL_COUNTER = "https://spoon-license.spoonsoftware.workers.dev/trial/"
-FREE_ZIPS = {"gist": "Gist-1.3.1.zip", "reelscroll": "ReelScroll-1.0.4.zip", "cena": "Cena-1.2.0.zip"}
+FREE_ZIPS = {"gist": "Gist-1.3.1.zip", "reelscroll": "ReelScroll-1.0.4.zip", "cena": "Cena-1.2.0.zip",
+             "soundout": "SoundOut-2.3.0.zip"}
 FREE_DL = {"{{%s_DL}}" % app.upper(): f"{TRIAL_COUNTER}{app}?f={zip_name}" for app, zip_name in FREE_ZIPS.items()}
 
 
@@ -213,7 +214,7 @@ write("index.html", HEAD.format(
                 "Gist keeps only the article of a web page and shortens it, for free. "
                 "ReelScroll moves Instagram Reels on when a video ends, for free. "
                 "Cena saves your open apps and windows as scenes, for free. "
-                "SoundOut makes the volume keys work on any speaker. "
+                "SoundOut makes the volume keys work on any speaker, for free. "
                 "Small Mac apps for simple tasks.",
     og_title="Spin, Grabb, STLFix, Gist, ReelScroll, Cena and SoundOut") + fill(body) + "\n")
 
@@ -244,7 +245,7 @@ for rel, (name, description, og_title) in pages.items():
 RELEASE = "https://github.com/Neto/spoon.com.br/releases/download/downloads-2026-11/"
 DOWNLOADS = {
     "get/bcdr7W5qZ4ol/index.html": ("Spin", "{{SPIN}}", "Spin-1.9.12.zip", "2.6 MB"),
-    "get/XN5POMsYFafm/index.html": ("Grabb", "{{Grabb}}", "Grabb-1.10.5.zip", "82 MB"),
+    "get/XN5POMsYFafm/index.html": ("Grabb", "{{Grabb}}", "Grabb-1.10.4.zip", "82 MB"),
 }
 download = (src / "download.html").read_text()
 for rel, (app, icon, zip_name, size) in DOWNLOADS.items():
@@ -259,7 +260,7 @@ for rel, (app, icon, zip_name, size) in DOWNLOADS.items():
 # (totals only) and sends the visitor on to the zip.
 trial = (src / "trial.html").read_text()
 # STLFix sells only through the license server, which shows the key and links back to this page.
-TRIAL_ONLY = {"STLFix": ("STLFix-1.4.1.zip", "3.1 MB")}
+TRIAL_ONLY = {"STLFix": ("STLFix-1.4.zip", "3.1 MB")}
 for app, icon in (("Spin", "{{SPIN}}"), ("Grabb", "{{Grabb}}"), ("STLFix", "{{STLFIX}}")):
     zip_name, size = TRIAL_ONLY.get(app) or next((z, s) for a, _, z, s in DOWNLOADS.values() if a == app)
     page = (trial.replace("{{APP}}", app).replace("{{ICON}}", icon)
@@ -292,13 +293,12 @@ page = ((src / "free-cena.html").read_text().replace("{{APP}}", "Cena").replace(
 write("download/cena/index.html", HEAD.format(description="Download Cena for Mac, free.", og_title="Download Cena")
       + css + fill(page) + FOOTER)
 
-# SoundOut is paid (18 dollars, 7 day trial). Its download page also counts trials, as "soundout",
-# and keeps the BlackHole setup steps.
-SOUND_ZIP, SOUND_SIZE = "SoundOut-2.4.0.zip", "2.6 MB"
+# SoundOut is free too: its download page also goes through the trial counter, as "soundout".
+SOUND_ZIP, SOUND_SIZE = FREE_ZIPS["soundout"], "2.6 MB"
 page = ((src / "free-soundout.html").read_text().replace("{{APP}}", "SoundOut").replace("{{ICON}}", "{{SOUNDOUT}}")
         .replace("{{TRIAL_URL}}", f"{TRIAL_COUNTER}soundout?f={SOUND_ZIP}")
         .replace("{{ZIP_NAME}}", SOUND_ZIP).replace("{{SIZE}}", SOUND_SIZE))
-write("download/soundout/index.html", HEAD.format(description="Download SoundOut for Mac. Free 7 day trial.", og_title="Download SoundOut")
+write("download/soundout/index.html", HEAD.format(description="Download SoundOut for Mac, free.", og_title="Download SoundOut")
       + css + fill(page) + FOOTER)
 
 # Bundle download page: one payment, both installers.
