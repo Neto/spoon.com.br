@@ -46,7 +46,7 @@ HEAD = """<!doctype html>
 <meta property="og:image" content="https://spoon.com.br/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Spoon Software: Spin and Grabb, small Mac apps for simple tasks.">
+<meta property="og:image:alt" content="Spoon Software: seven small Mac apps. Spin, Grabb, STLFix, Gist, ReelScroll, Cena and SoundOut.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://spoon.com.br/og-image.png">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -167,6 +167,9 @@ def write(rel, html):
     if 'class="site-head"' not in html:
         assert "<main" in html, rel
         html = html.replace("<main", HEADER + "<main", 1)
+    if not rel.startswith("get/") and 'rel="canonical"' not in html:
+        url = "https://spoon.com.br/" + rel.removesuffix("index.html")
+        html = html.replace("<meta charset=\"utf-8\">", f'<meta charset="utf-8">\n<link rel="canonical" href="{url}">', 1)
     html = html.replace("</style>", "</style>\n" + SOFT, 1)
     html = html.rstrip() + "\n" + SITE + CONSENT.replace("{{PURCHASE}}", purchase)
     out = root / rel
