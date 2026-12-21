@@ -157,7 +157,7 @@ PAGE_CSS = """
 
 # Free apps: the buttons on the sales page download the zip at once, through the trial counter.
 TRIAL_COUNTER = "https://spoon-license.spoonsoftware.workers.dev/trial/"
-FREE_ZIPS = {"gist": "Gist-1.2.0.zip", "reelscroll": "ReelScroll-1.0.4.zip", "cena": "Cena-1.1.1.zip",
+FREE_ZIPS = {"gist": "Gist-1.3.0.zip", "reelscroll": "ReelScroll-1.0.4.zip", "cena": "Cena-1.1.1.zip",
              "soundout": "SoundOut-2.2.2.zip"}
 FREE_DL = {"{{%s_DL}}" % app.upper(): f"{TRIAL_COUNTER}{app}?f={zip_name}" for app, zip_name in FREE_ZIPS.items()}
 
@@ -267,7 +267,7 @@ for app, icon in (("Spin", "{{SPIN}}"), ("Grabb", "{{Grabb}}"), ("STLFix", "{{ST
           + css + fill(page) + FOOTER)
 
 # Gist is free: its download page also goes through the trial counter, as "gist".
-FREE_ZIP, FREE_SIZE = FREE_ZIPS["gist"], "1.3 MB"
+FREE_ZIP, FREE_SIZE = FREE_ZIPS["gist"], "2.4 MB"
 page = ((src / "free.html").read_text().replace("{{APP}}", "Gist").replace("{{ICON}}", "{{GIST}}")
         .replace("{{TRIAL_URL}}", f"{TRIAL_COUNTER}gist?f={FREE_ZIP}")
         .replace("{{ZIP_NAME}}", FREE_ZIP).replace("{{SIZE}}", FREE_SIZE))
