@@ -28,36 +28,8 @@ ICONS = {"{{SPIN}}": data_uri("spin.png"), "{{Grabb}}": data_uri("grabb.png"), "
          "{{SOUNDOUT}}": data_uri("soundout.png")}
 
 
-def spoon_logo(size_class=""):
-    """Animated Spoon Software logo: the S from design/make_logo.py in neon layers.
-
-    Same layers as the app icons: a wide blurred glow, a soft glow, the coloured line,
-    and a thin white core. Each coloured layer is a rotating conic gradient masked by
-    the S outline stroked at that layer's width.
-    """
-    d = (root / "design" / "logo-s.path").read_text().strip()
-
-    def mask(width):
-        svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 824">'
-               f'<path d="{d}" fill="none" stroke="#fff" stroke-width="{width}" '
-               'stroke-linejoin="round" stroke-linecap="round"/></svg>')
-        uri = "url('data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode() + "')"
-        return f'style="-webkit-mask-image:{uri};mask-image:{uri}"'
-
-    return (
-        f'<div class="{("slogo " + size_class).strip()}" role="img" aria-label="Spoon Software logo">'
-        f'<div class="g g1"><i {mask(12)}></i></div>'
-        f'<div class="g g2"><i {mask(7)}></i></div>'
-        f'<div class="g"><i {mask(5)}></i></div>'
-        '<svg class="core" viewBox="0 0 824 824" aria-hidden="true">'
-        f'<path d="{d}"/></svg></div>'
-    )
-
-
-ICONS["{{SLOGO}}"] = spoon_logo()
-
-# Header on every page: small Spoon Software logo on the left.
-HEADER = (src / "header.html").read_text().replace("{{SLOGO_SM}}", spoon_logo("sm"))
+# Header on every page: the small Spoon logo and the "spoon." wordmark on the left.
+HEADER = (src / "header.html").read_text().replace("{{SLOGO_SM}}", "data:image/png;base64," + base64.b64encode((root / "design" / "spoon-logo-96.png").read_bytes()).decode())
 # App tiles on the company page and the sales page. Hover shows more, a click goes to the app box.
 APP_TILES = (src / "app-tiles.html").read_text()
 
