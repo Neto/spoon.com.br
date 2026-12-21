@@ -197,6 +197,97 @@ footer nav a{color:var(--ink-2)}
 .duo-app video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .duo-app p{color:var(--ink-2)}
 </style>
+<style id="soft-ui">
+/* Soft UI preview: one warm gray surface, raised and pressed shapes, orange accent, Sun and Moon */
+:root,:root[data-theme="light"]{
+  --bg:#e7e5e2; --tile:#e7e5e2; --ink:#2b2a28; --ink-2:#6f6b66; --line:rgba(120,112,104,.18);
+  --link:#d9461f; --btn:#f55730; --btn-ink:#f55730; --ok:#2f9e5b;
+  --hi:rgba(255,255,255,.9); --sh:rgba(173,168,161,.75);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#1e1f23; --tile:#1e1f23; --ink:#ecebe8; --ink-2:#9d9a95; --line:rgba(255,255,255,.07);
+  --link:#ff7a52; --btn:#f55730; --btn-ink:#f55730; --ok:#3ccf7a;
+  --hi:rgba(255,255,255,.05); --sh:rgba(0,0,0,.65);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="dark"]){
+  --bg:#e7e5e2; --tile:#e7e5e2; --ink:#2b2a28; --ink-2:#6f6b66; --line:rgba(120,112,104,.18);
+  --link:#d9461f; --btn:#f55730; --btn-ink:#f55730; --ok:#2f9e5b;
+  --hi:rgba(255,255,255,.9); --sh:rgba(173,168,161,.75); color-scheme:light }}
+:root{--raise:8px 8px 18px var(--sh),-8px -8px 18px var(--hi);--raise-s:4px 4px 9px var(--sh),-4px -4px 9px var(--hi);
+  --press:inset 5px 5px 10px var(--sh),inset -5px -5px 10px var(--hi);--press-s:inset 3px 3px 6px var(--sh),inset -3px -3px 6px var(--hi)}
+body{transition:background-color .35s,color .35s}
+
+/* header: the same surface, lifted a little */
+.site-head{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:0 6px 16px -10px var(--sh)}
+.head-row{gap:12px}
+
+/* Sun and Moon switch: pressed track, raised knob */
+.theme-switch{margin-left:auto;position:relative;width:62px;height:32px;border:0;padding:0;border-radius:99px;background:var(--bg);box-shadow:var(--press-s);cursor:pointer;flex:none}
+.theme-switch .knob{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);box-shadow:var(--raise-s);
+  display:grid;place-items:center;color:var(--btn);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="dark"] .theme-switch .knob{transform:translateX(30px)}
+.theme-switch svg{width:13px;height:13px;fill:currentColor}
+.theme-switch .moon{display:none}
+:root[data-theme="dark"] .theme-switch .sun{display:none}
+:root[data-theme="dark"] .theme-switch .moon{display:block}
+
+/* buttons: raised, orange label, sink when pressed */
+.pill,.promise .deal{background:var(--bg);color:var(--btn);font-weight:600;box-shadow:var(--raise-s);transition:box-shadow .15s,transform .15s}
+.pill:hover,.promise .deal:hover{filter:none;transform:translateY(-1px)}
+.pill:active,.promise .deal:active{box-shadow:var(--press-s);transform:none}
+.pill.ghost{background:var(--bg);color:var(--ink-2);box-shadow:var(--raise-s)}
+.pill.ghost:active{box-shadow:var(--press-s)}
+
+/* chips are pressed in */
+.promise span{background:var(--bg);box-shadow:var(--press-s)}
+
+/* cards are raised from the surface */
+.app-tile{background:var(--bg);box-shadow:var(--raise)}
+.app-tile .curtain{background:var(--bg)}
+/* every description takes exactly three lines, so the prices line up */
+.app-tile .blurb{min-height:3.9em;height:3.9em;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media (min-width:1100px){.app-tile{padding-left:6px;padding-right:6px}.app-tile .blurb{font-size:13.5px;letter-spacing:-.015em}}
+.app-card,.bundle-band .band{background:var(--bg);box-shadow:var(--raise)}
+.buy{border-top:0;box-shadow:inset 0 1px 0 var(--line)}
+.app-card > .buy{border-top:0}
+
+/* the demo players sit in a pressed frame */
+.player{box-shadow:var(--press),0 0 0 6px var(--bg);outline:6px solid transparent}
+.app-card > .player{padding:0}
+
+/* icons keep a soft drop shadow */
+.app-tile img,.app-head .ico,.bundle-band .icons img{filter:drop-shadow(5px 7px 9px var(--sh))}
+
+/* faq: each question is a raised card */
+.faq details{border:0;background:var(--bg);box-shadow:var(--raise-s);border-radius:20px;padding:18px 22px;margin-bottom:14px}
+.faq details:last-of-type{border:0}
+.faq details[open]{box-shadow:var(--press-s)}
+.faq summary::after{color:var(--btn)}
+
+footer .row{border-top:0;box-shadow:inset 0 1px 0 var(--line)}
+:focus-visible{outline-color:var(--btn)}
+
+/* every other page: any card, box or input becomes soft */
+.box,.card-soft,.download-card,.dl,.panel,.plan,.price-box,.bundle-apps > *,.duo > *{background:var(--bg)}
+input,textarea,select{background:var(--bg);color:var(--ink);border:0;border-radius:12px;box-shadow:var(--press-s);padding:10px 12px}
+
+.doc .lead{background:var(--bg);box-shadow:var(--press-s)}
+.bundle-card{background:var(--bg);box-shadow:var(--raise)}
+.dl-icon,.pair img,.bundle-app img{filter:drop-shadow(6px 9px 12px var(--sh))}
+.consent{background:var(--bg)!important;box-shadow:var(--raise)!important;border:0!important;color:var(--ink)!important}
+</style>
+<script>
+(function(){var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('spoon-theme')==='dark'?'dark':'light');
+document.addEventListener('DOMContentLoaded',function(){var row=document.querySelector('.head-row');if(!row)return;
+var b=document.createElement('button');b.className='theme-switch';b.type='button';
+var set=function(){var dark=d.getAttribute('data-theme')==='dark';b.setAttribute('aria-label','Sun or Moon');b.setAttribute('aria-pressed',dark);b.title=dark?'Switch to Sun':'Switch to Moon'};
+b.innerHTML='<span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></span>';
+b.onclick=function(){var dark=d.getAttribute('data-theme')!=='dark';d.setAttribute('data-theme',dark?'dark':'light');localStorage.setItem('spoon-theme',dark?'dark':'light');set()};
+set();row.appendChild(b)})})();
+</script>
+
 <title>Privacy Policy · Spoon Software</title>
 <header class="site-head">
   <div class="wrap head-row">

@@ -184,6 +184,8 @@ PURCHASES = {
 CONSENT = (src / "consent.html").read_text()
 # The phone version of the trial pages, added to every page.
 SITE = (src / "site.html").read_text()
+# Soft UI: one warm gray surface, raised and pressed shapes, orange accent, Sun and Moon switch.
+SOFT = (src / "soft.html").read_text()
 
 
 def write(rel, html):
@@ -194,6 +196,7 @@ def write(rel, html):
     if 'class="site-head"' not in html:
         assert "<main" in html, rel
         html = html.replace("<main", HEADER + "<main", 1)
+    html = html.replace("</style>", "</style>\n" + SOFT, 1)
     html = html.rstrip() + "\n" + SITE + CONSENT.replace("{{PURCHASE}}", purchase)
     out = root / rel
     out.parent.mkdir(parents=True, exist_ok=True)
