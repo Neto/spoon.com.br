@@ -158,7 +158,7 @@ PAGE_CSS = """
 # Free apps: the buttons on the sales page download the zip at once, through the trial counter.
 TRIAL_COUNTER = "https://spoon-license.spoonsoftware.workers.dev/trial/"
 FREE_ZIPS = {"gist": "Gist-1.3.0.zip", "reelscroll": "ReelScroll-1.0.4.zip", "cena": "Cena-1.1.1.zip",
-             "soundout": "SoundOut-2.2.2.zip"}
+             "soundout": "SoundOut-2.3.0.zip"}
 FREE_DL = {"{{%s_DL}}" % app.upper(): f"{TRIAL_COUNTER}{app}?f={zip_name}" for app, zip_name in FREE_ZIPS.items()}
 
 
@@ -291,7 +291,7 @@ write("download/cena/index.html", HEAD.format(description="Download Cena for Mac
       + css + fill(page) + FOOTER)
 
 # SoundOut is free too: its download page also goes through the trial counter, as "soundout".
-SOUND_ZIP, SOUND_SIZE = FREE_ZIPS["soundout"], "4.7 MB"
+SOUND_ZIP, SOUND_SIZE = FREE_ZIPS["soundout"], "2.6 MB"
 page = ((src / "free-soundout.html").read_text().replace("{{APP}}", "SoundOut").replace("{{ICON}}", "{{SOUNDOUT}}")
         .replace("{{TRIAL_URL}}", f"{TRIAL_COUNTER}soundout?f={SOUND_ZIP}")
         .replace("{{ZIP_NAME}}", SOUND_ZIP).replace("{{SIZE}}", SOUND_SIZE))
