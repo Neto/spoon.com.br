@@ -12,7 +12,7 @@ import pathlib
 import re
 
 CONTACT = "support@spoon.com.br"  # support address shown on the site
-BUNDLE_URL = "https://buy.stripe.com/6oUaEW5W45u6bIp5I73AY03"  # Stripe Payment Link for Spin and Grabb together
+BUNDLE_URL = "https://buy.stripe.com/00wdR82JS2hUaEleeD3AY0a"  # Stripe Payment Link for Spin and Grabb together
 
 root = pathlib.Path(__file__).resolve().parent
 src = root / "src"
@@ -177,9 +177,9 @@ def fill(html):
 
 # Meta Pixel and cookie choice, added to every page. The Pixel loads only after the visitor accepts.
 PURCHASES = {
-    "get/bcdr7W5qZ4ol/index.html": ("Spin", 5),
-    "get/XN5POMsYFafm/index.html": ("Grabb", 5),
-    "get/sw8jntSb82WU/index.html": ("Spin and Grabb", 8),
+    "get/bcdr7W5qZ4ol/index.html": ("Spin", 9),
+    "get/XN5POMsYFafm/index.html": ("Grabb", 9),
+    "get/sw8jntSb82WU/index.html": ("Spin and Grabb", 15),
 }
 CONSENT = (src / "consent.html").read_text()
 # The phone version of the trial pages, added to every page.
@@ -230,7 +230,7 @@ pages = {
                            "Spoon Software makes small Mac apps for simple tasks: Spin, Grabb, STLFix, Gist, ReelScroll, Cena and SoundOut.",
                            "Spoon Software"),
     "bundle/index.html": ("bundle.html",
-                          "Spin and Grabb together for 8 dollars, once. Both Mac apps with lifetime upgrades.",
+                          "Spin and Grabb together for 15 dollars, once. Both Mac apps with lifetime upgrades.",
                           "Spin and Grabb Bundle"),
     "privacy/index.html": ("privacy.html",
                            "How Spoon Software handles your data in Spin, Grabb, STLFix, Gist, ReelScroll, Cena, SoundOut and on this website.",
