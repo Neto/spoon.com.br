@@ -1,0 +1,25 @@
+<title>Fix non manifold STL files on a Mac · STLFix</title>
+<main class="doc wrap dl">
+  <p class="crumb"><a href="/">Spoon Software apps</a></p>
+  <h1>Fix non manifold STL files on a Mac</h1>
+  <p class="meta">For macOS 26 or later on Apple silicon</p>
+  <p class="lead">Your slicer says the model is not manifold, has open edges or has errors. The print fails, has gaps, or the slicer fills the model in the wrong places.</p>
+
+  <h2>Why this happens</h2>
+  <p>An STL file is a list of triangles. For a good print, the triangles must close the model with no gaps, and each edge must touch exactly two triangles. Exports from many 3D programs and downloads from model sites often have holes, loose edges, triangles that face the wrong way, or duplicate and empty triangles. A slicer cannot tell what is inside and what is outside such a model.</p>
+
+  <h2>The fix: STLFix</h2>
+  <ol>
+    <li>Drop the STL file on the STLFix window. STLFix lists the problems it finds: holes, naked and non manifold edges, flipped, duplicate and empty faces.</li>
+    <li>Click <b>Repair</b>. STLFix closes flat and curved holes and turns the faces the right way.</li>
+    <li>Compare the original and the repaired mesh in 3D, with wireframe and dimensions.</li>
+    <li>Save a new STL file. Your original file stays unchanged.</li>
+  </ol>
+  <p>Everything runs on your Mac. Your models never go to a server.</p>
+
+  <p class="dl-btn"><a class="pill" href="/download/stlfix/">Try STLFix free for 7 days</a><span>Then <span>$9</span> once. No subscription.</span></p>
+
+  <h2>Questions</h2>
+  <p><b>Which slicers can open the repaired file?</b> The result is a standard STL file. Any slicer can open it.</p>
+  <p>More: the <a href="/manual/stlfix/">STLFix user manual</a>. Questions: <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</p>
+</main>

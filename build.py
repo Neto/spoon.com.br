@@ -310,3 +310,28 @@ for app, key in (("Spin", "SPIN"), ("Grabb", "GRABB")):
             .replace("{{%s_ZIP_NAME}}" % key, zip_name).replace("{{%s_SIZE}}" % key, size))
 write(BUNDLE_PAGE, HEAD.format(description="Download Spin and Grabb.", og_title="Download Spin and Grabb")
       + css + fill(page) + FOOTER)
+
+# Problem pages: one search problem each, with the Spoon app that fixes it.
+PROBLEMS = {
+    "mac-hdmi-monitor-volume": "macOS cannot change the volume of an HDMI or DisplayPort monitor. SoundOut makes the volume keys work on any monitor or TV.",
+    "mac-usb-audio-interface-volume-keys": "The Mac volume keys do nothing on many USB audio interfaces. SoundOut makes them work again.",
+    "fix-non-manifold-stl-mac": "Repair non manifold edges, holes and flipped faces in STL files on your Mac with STLFix, before you slice.",
+    "mac-window-layouts": "Save the apps you have open and where their windows are, and bring them back with one click. Cena is free.",
+}
+for slug, description in PROBLEMS.items():
+    page = (src / "problems" / f"{slug}.html").read_text()
+    title = page[page.index("<title>") + 7:page.index("</title>")]
+    canonical = f'<link rel="canonical" href="https://spoon.com.br/{slug}/">\n'
+    write(f"{slug}/index.html", HEAD.format(description=description, og_title=title.split(" · ")[0])
+          + canonical + css + fill(page) + FOOTER)
+
+# Sitemap: public pages only. The /get/ download pages after payment stay out on purpose.
+PUBLIC = (["", "bundle/", "company/", "privacy/"]
+          + [f"download/{a}/" for a in ("spin", "grabb", "stlfix", "gist", "reelscroll", "cena", "soundout")]
+          + [f"manual/{d.name}/" for d in sorted((root / "manual").iterdir()) if (d / "index.html").exists()]
+          + [f"{slug}/" for slug in PROBLEMS])
+(root / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>https://spoon.com.br/{u}</loc></url>\n" for u in PUBLIC) + "</urlset>\n")
+(root / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://spoon.com.br/sitemap.xml\n")
+print("sitemap.xml:", len(PUBLIC), "urls")

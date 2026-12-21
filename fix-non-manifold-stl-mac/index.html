@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Repair non manifold edges, holes and flipped faces in STL files on your Mac with STLFix, before you slice.">
+<meta property="og:title" content="Fix non manifold STL files on a Mac">
+<meta property="og:description" content="Repair non manifold edges, holes and flipped faces in STL files on your Mac with STLFix, before you slice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spoon Software">
+<meta property="og:image" content="https://spoon.com.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spoon Software: Spin and Grabb, small Mac apps for simple tasks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spoon.com.br/og-image.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://spoon.com.br/fix-non-manifold-stl-mac/">
+<style>
+:root{
+  --bg:#f5f5f7; --tile:#ffffff; --ink:#1d1d1f; --ink-2:#6e6e73; --line:#d2d2d7;
+  --link:#0066cc; --btn:#0071e3; --btn-ink:#ffffff;
+  --spin:#ff3d9a; --grabb:#5b3df5; --gist:#0a9a8a; --reel:#d9480f; --wt:#1a9f53; --cena:#c8102e; --sound:#b26b00; --ok:#1f9d55; 
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#000000; --tile:#161617; --ink:#f5f5f7; --ink-2:#a1a1a6; --line:#424245;
+  --link:#2997ff; --spin:#ff5aac; --grabb:#8c78ff; --gist:#35d0bd; --reel:#ff8a4c; --wt:#3ddc84; --cena:#ff5c6c; --sound:#ffb340; --ok:#30d158;  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#000000; --tile:#161617; --ink:#f5f5f7; --ink-2:#a1a1a6; --line:#424245;
+  --link:#2997ff; --spin:#ff5aac; --grabb:#8c78ff; --gist:#35d0bd; --reel:#ff8a4c; --wt:#3ddc84; --cena:#ff5c6c; --sound:#ffb340; --ok:#30d158;  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.47;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+ .pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--btn);color:var(--btn-ink);border:0;border-radius:980px;padding:8px 18px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.pill:hover{text-decoration:none;filter:brightness(1.08)}
+.pill.sm{font-size:12px;padding:4px 12px}
+.more::after{content:" ›"}
+
+/* hero */
+.hero{text-align:center;padding-block:80px 64px}
+.eyebrow{font-size:17px;font-weight:600;color:var(--ink-2);margin-bottom:12px}
+.hero h1{font-size:clamp(46px,8.4vw,96px);line-height:1.02;letter-spacing:-.05em}
+.hero h1 span{color:var(--ink-2)}
+.hero .lead{font-size:clamp(19px,2.4vw,24px);color:var(--ink-2);max-width:34ch;margin:20px auto 0;line-height:1.35}
+.promise{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:44px}
+.promise span{font-size:14px;padding:7px 15px;border-radius:99px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line)}
+.promise b{font-weight:600}
+.promise .deal{font-size:14px;padding:7px 15px;border-radius:99px;background:var(--btn);color:var(--btn-ink)}
+.promise .deal:hover{text-decoration:none;filter:brightness(1.08)}
+
+/* bundle banner */
+.bundle-band{padding-block:28px}
+.bundle-band .band{background:var(--tile);border-radius:32px;padding:clamp(28px,5vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.bundle-band .icons{display:flex;gap:10px}
+.bundle-band .icons img{width:72px;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.18))}
+.bundle-band .txt{flex:1 1 280px;display:flex;flex-direction:column;gap:6px}
+.bundle-band h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08}
+.bundle-band p{color:var(--ink-2)}
+.bundle-band .pill{font-size:17px;padding:11px 24px}
+
+/* site header: small logo on the left */
+.site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+.brand:hover{text-decoration:none}
+section[id],main[id]{scroll-margin-top:72px}
+
+/* animated Spoon Software logo: sizes scale from the 824 point squircle of the app icons */
+@property --a{syntax:"<angle>";inherits:true;initial-value:90deg}
+.slogo{--size:clamp(132px,20vw,196px);--s:calc(var(--size) / 824);position:relative;width:var(--size);height:var(--size);margin:0 auto 28px;
+  border-radius:calc(185 * var(--s));background:linear-gradient(#292929,#0d0d0d);
+  box-shadow:inset 0 0 0 calc(3 * var(--s)) rgba(255,255,255,.08),0 18px 28px rgba(0,0,0,.22);
+  animation:slogo-turn 6s linear infinite}
+.slogo.sm{--size:34px;margin:0;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 3px 8px rgba(0,0,0,.25)}
+@keyframes slogo-turn{to{--a:450deg}}
+.slogo .g{position:absolute;inset:0}
+.slogo .g1{filter:blur(calc(18 * var(--s)));opacity:.9}
+.slogo .g2{filter:blur(calc(4 * var(--s)))}
+.slogo i{position:absolute;inset:0;
+  background:conic-gradient(from var(--a),#ff2d55,#af52de,#007aff,#32ade6,#34c759,#ffcc00,#ff9500,#ff2d55);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.slogo .core{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.slogo{animation:none}}
+
+/* app tiles: hover or focus raises a curtain with more about the app; a click goes to its box */
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px;text-align:center}
+/* seven apps: 7 across on a wide screen; below that 3 or 2 across, with the last tile centered */
+@media (min-width:560px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.apps{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+  .app-tile{padding:28px 10px 24px;border-radius:22px}
+  .app-tile img{width:88px}
+  .app-tile .name{font-size:20px}
+  .app-tile .blurb{font-size:14px}
+  .app-tile .price{font-size:19px}
+  .app-tile .curtain{padding:18px 12px}
+  .app-tile .curtain .info,.app-tile .more{font-size:14px}}
+@media (max-width:1099px){.apps .app-tile:last-child:nth-child(3n+1){grid-column:2}}
+@media (max-width:559px){.apps .app-tile:last-child:nth-child(3n+1){grid-column:auto}
+  .apps .app-tile:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 8px)}}
+.app-tile{position:relative;overflow:hidden;background:var(--tile);border-radius:26px;padding:34px 18px 30px;min-height:268px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.app-tile:hover,.app-tile:focus-visible{text-decoration:none}
+.app-tile img{width:104px;height:auto;margin-bottom:12px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.2))}
+.app-tile .name{font-size:24px;font-weight:600;letter-spacing:-.03em}
+.app-tile .blurb{color:var(--ink-2);font-size:15px;line-height:1.3;min-height:2.6em}
+.app-tile .curtain{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:22px 18px;
+  background:var(--tile);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.app-tile:hover .curtain,.app-tile:focus-visible .curtain{transform:translateY(0)}
+.app-tile .curtain .info{color:var(--ink);font-size:15px;line-height:1.4}
+.app-tile .facts{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
+.app-tile .more{color:var(--link);font-size:15px}
+.app-tile .more::after{content:" \203A"}
+.app-tile .price{margin-top:8px;font-size:21px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.app-tile .price.free{color:var(--ok)}
+.apps .app-tile{animation:tile-float 7s ease-in-out infinite}
+.apps .app-tile:nth-child(2){animation-delay:-1.4s}
+.apps .app-tile:nth-child(3){animation-delay:-2.8s}
+.apps .app-tile:nth-child(4){animation-delay:-4.2s}
+.apps .app-tile:nth-child(5){animation-delay:-5.6s}
+.apps .app-tile:nth-child(6){animation-delay:-0.7s}
+@keyframes tile-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.apps + .promise{margin-top:36px}
+@media (prefers-reduced-motion:reduce){.app-tile .curtain{transition:none}.apps .app-tile{animation:none}}
+
+footer{padding-block:28px 40px;font-size:12px;color:var(--ink-2)}
+footer .wrap{display:flex;flex-direction:column;gap:12px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer nav a{color:var(--ink-2)}
+
+
+.contact{padding-bottom:64px}
+.contact p{font-size:19px}
+
+/* privacy page */
+.doc{max-width:760px;padding-block:48px 64px}
+.doc .crumb{font-size:14px;margin-bottom:28px}
+.doc h1{font-size:clamp(40px,6vw,56px);line-height:1.05}
+.doc .meta{color:var(--ink-2);font-size:14px;margin:10px 0 28px}
+.doc .lead{font-size:21px;line-height:1.4;padding:20px 24px;background:var(--tile);border-radius:18px}
+.doc h2{font-size:24px;margin:40px 0 10px}
+.doc p+p{margin-top:12px}
+.doc ul,.doc ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:10px}
+
+/* download pages */
+.dl{text-align:left}
+.dl-icon{width:128px;height:auto;margin-bottom:20px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.2))}
+.dl h1{margin-bottom:20px}
+.dl-btn{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:32px 0 8px}
+.dl-btn .pill{font-size:19px;padding:13px 28px}
+.dl-btn span{color:var(--ink-2);font-size:14px}
+.dl ol+p{margin-top:16px}
+.dl .dl-btn+.dl-btn{margin-top:0}
+
+/* bundle page and the bundle download page */
+.pair{display:flex;justify-content:center;gap:clamp(12px,3vw,24px);margin-bottom:28px}
+.pair img{width:clamp(96px,14vw,148px);height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.22))}
+.pair-left{justify-content:flex-start;margin-bottom:20px}
+.pair-left img{width:112px}
+.bundle-card{background:var(--tile);border-radius:32px;padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;gap:16px;max-width:760px;margin:0 auto}
+.bundle-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.bundle-app{display:flex;align-items:center;gap:16px;color:var(--ink)}
+.bundle-app:hover{text-decoration:none}
+.bundle-app img{width:72px;height:auto;flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.18))}
+.bundle-app b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em}
+.bundle-app small{display:block;font-size:15px;color:var(--ink-2)}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
+.buy .price{font-size:34px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1}
+.buy .price small{font-size:14px;font-weight:400;color:var(--ink-2);letter-spacing:0;margin-left:4px}
+.buy .price s{font-size:17px;font-weight:400;color:var(--ink-2);letter-spacing:0;margin-left:10px}
+.buy .pill{font-size:17px;padding:11px 24px}
+.terms{width:100%;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink-2)}
+.terms span::before{content:"\2713\00a0";color:var(--ok);font-weight:600}
+.req{font-size:13px;color:var(--ink-2)}
+.bundle-what{padding-bottom:64px}
+.bundle-what .bundle-card{max-width:1000px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,40px)}
+.duo-app{display:flex;flex-direction:column;gap:14px;min-width:0}
+.duo-head{display:flex;align-items:center;gap:16px;color:var(--ink)}
+.duo-head:hover{text-decoration:none}
+.duo-head img{width:72px;height:auto;flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.18))}
+.duo-head b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em}
+.duo-head small{display:block;font-size:15px;color:var(--ink-2)}
+.duo-app .demo{position:relative;aspect-ratio:5/4;border-radius:18px;overflow:hidden;background:#111;
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.08)}
+.duo-app video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.duo-app p{color:var(--ink-2)}
+</style>
+<style id="soft-ui">
+/* Soft UI preview: one warm gray surface, raised and pressed shapes, orange accent, Sun and Moon */
+:root,:root[data-theme="light"]{
+  --bg:#e7e5e2; --tile:#e7e5e2; --ink:#2b2a28; --ink-2:#6f6b66; --line:rgba(120,112,104,.18);
+  --link:#d9461f; --btn:#f55730; --btn-ink:#f55730; --ok:#2f9e5b;
+  --hi:rgba(255,255,255,.9); --sh:rgba(173,168,161,.75);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#1e1f23; --tile:#1e1f23; --ink:#ecebe8; --ink-2:#9d9a95; --line:rgba(255,255,255,.07);
+  --link:#ff7a52; --btn:#f55730; --btn-ink:#f55730; --ok:#3ccf7a;
+  --hi:rgba(255,255,255,.05); --sh:rgba(0,0,0,.65);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="dark"]){
+  --bg:#e7e5e2; --tile:#e7e5e2; --ink:#2b2a28; --ink-2:#6f6b66; --line:rgba(120,112,104,.18);
+  --link:#d9461f; --btn:#f55730; --btn-ink:#f55730; --ok:#2f9e5b;
+  --hi:rgba(255,255,255,.9); --sh:rgba(173,168,161,.75); color-scheme:light }}
+:root{--raise:8px 8px 18px var(--sh),-8px -8px 18px var(--hi);--raise-s:4px 4px 9px var(--sh),-4px -4px 9px var(--hi);
+  --press:inset 5px 5px 10px var(--sh),inset -5px -5px 10px var(--hi);--press-s:inset 3px 3px 6px var(--sh),inset -3px -3px 6px var(--hi)}
+body{transition:background-color .35s,color .35s}
+
+/* header: the same surface, lifted a little */
+.site-head{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:0 6px 16px -10px var(--sh)}
+.head-row{gap:12px}
+
+/* Sun and Moon switch: pressed track, raised knob */
+.theme-switch{margin-left:auto;position:relative;width:62px;height:32px;border:0;padding:0;border-radius:99px;background:var(--bg);box-shadow:var(--press-s);cursor:pointer;flex:none}
+.theme-switch .knob{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);box-shadow:var(--raise-s);
+  display:grid;place-items:center;color:var(--btn);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="dark"] .theme-switch .knob{transform:translateX(30px)}
+.theme-switch svg{width:13px;height:13px;fill:currentColor}
+.theme-switch .moon{display:none}
+:root[data-theme="dark"] .theme-switch .sun{display:none}
+:root[data-theme="dark"] .theme-switch .moon{display:block}
+
+/* buttons: raised, orange label, sink when pressed */
+.pill,.promise .deal{background:var(--bg);color:var(--btn);font-weight:600;box-shadow:var(--raise-s);transition:box-shadow .15s,transform .15s}
+.pill:hover,.promise .deal:hover{filter:none;transform:translateY(-1px)}
+.pill:active,.promise .deal:active{box-shadow:var(--press-s);transform:none}
+.pill.ghost{background:var(--bg);color:var(--ink-2);box-shadow:var(--raise-s)}
+.pill.ghost:active{box-shadow:var(--press-s)}
+
+/* chips are pressed in */
+.promise span{background:var(--bg);box-shadow:var(--press-s)}
+
+/* cards are raised from the surface */
+.app-tile{background:var(--bg);box-shadow:var(--raise)}
+.app-tile .curtain{background:var(--bg)}
+/* every description takes exactly three lines, so the prices line up */
+.app-tile .blurb{min-height:3.9em;height:3.9em;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media (min-width:1100px){.app-tile{padding-left:6px;padding-right:6px}.app-tile .blurb{font-size:13.5px;letter-spacing:-.015em}}
+.app-card,.bundle-band .band{background:var(--bg);box-shadow:var(--raise)}
+.buy{border-top:0;box-shadow:inset 0 1px 0 var(--line)}
+.app-card > .buy{border-top:0}
+
+/* the demo players sit in a pressed frame */
+.player{box-shadow:var(--press),0 0 0 6px var(--bg);outline:6px solid transparent}
+.app-card > .player{padding:0}
+
+/* icons keep a soft drop shadow */
+.app-tile img,.app-head .ico,.bundle-band .icons img{filter:drop-shadow(5px 7px 9px var(--sh))}
+
+/* faq: each question is a raised card */
+.faq details{border:0;background:var(--bg);box-shadow:var(--raise-s);border-radius:20px;padding:18px 22px;margin-bottom:14px}
+.faq details:last-of-type{border:0}
+.faq details[open]{box-shadow:var(--press-s)}
+.faq summary::after{color:var(--btn)}
+
+footer .row{border-top:0;box-shadow:inset 0 1px 0 var(--line)}
+:focus-visible{outline-color:var(--btn)}
+
+/* every other page: any card, box or input becomes soft */
+.box,.card-soft,.download-card,.dl,.panel,.plan,.price-box,.bundle-apps > *,.duo > *{background:var(--bg)}
+input,textarea,select{background:var(--bg);color:var(--ink);border:0;border-radius:12px;box-shadow:var(--press-s);padding:10px 12px}
+
+.doc .lead{background:var(--bg);box-shadow:var(--press-s)}
+.bundle-card{background:var(--bg);box-shadow:var(--raise)}
+.dl-icon,.pair img,.bundle-app img{filter:drop-shadow(6px 9px 12px var(--sh))}
+.consent{background:var(--bg)!important;box-shadow:var(--raise)!important;border:0!important;color:var(--ink)!important}
+</style>
+<script>
+(function(){var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('spoon-theme')==='dark'?'dark':'light');
+document.addEventListener('DOMContentLoaded',function(){var row=document.querySelector('.head-row');if(!row)return;
+var b=document.createElement('button');b.className='theme-switch';b.type='button';
+var set=function(){var dark=d.getAttribute('data-theme')==='dark';b.setAttribute('aria-label','Sun or Moon');b.setAttribute('aria-pressed',dark);b.title=dark?'Switch to Sun':'Switch to Moon'};
+b.innerHTML='<span class="knob"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></span>';
+b.onclick=function(){var dark=d.getAttribute('data-theme')!=='dark';d.setAttribute('data-theme',dark?'dark':'light');localStorage.setItem('spoon-theme',dark?'dark':'light');set()};
+set();row.appendChild(b)})})();
+</script>
+
+<title>Fix non manifold STL files on a Mac · STLFix</title>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/company/" aria-label="Spoon Software home"><div class="slogo sm" role="img" aria-label="Spoon Software logo"><div class="g g1"><i style="-webkit-mask-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjQgODI0Ij48cGF0aCBkPSJNMjg2LjUzIDQ5MS4zN0wyNDEuNzQgNDkxLjM3UTIxNC4wOCA0OTEuMzcgMjE1LjU0IDUxOC45OVEyMTguOSA1NDUuMzYgMjI5Ljg5IDU2Ni40NVEyNDYuMzUgNTk4LjA2IDI3NC4zNSA2MTguNDhRMzAyLjM0IDYzOC45IDMzOC44OSA2NDguNDVRMzc1LjQ1IDY1OC4wIDQxNC4zMSA2NTguMFE0NjIuMzkgNjU4LjAgNDk4Ljk0IDY0Ni44UTUzNS40OSA2MzUuNjEgNTYwLjE5IDYxNS41MlE1ODQuODkgNTk1LjQzIDU5Ny40MSA1NjcuNzdRNjA5LjkyIDU0MC4xIDYwOS45MiA1MDcuODNRNjA5LjkyIDQ2OC4zMSA1OTMuMTIgNDQyLjk2UTU3Ni4zMyA0MTcuNiA1NTMuMjggNDAyLjQ1UTUzMC4yMiAzODcuMyA1MDYuODQgMzgwLjM5UTQ4My40NiAzNzMuNDcgNDcwLjI5IDM3MC44NFE0MjYuMTYgMzU5LjY0IDM5OC44MyAzNTIuMzlRMzcxLjQ5IDM0NS4xNSAzNTYuMDIgMzM3LjlRMzQwLjU0IDMzMC42NiAzMzUuMjcgMzIyLjFRMzMwLjAgMzEzLjUzIDMzMC4wIDI5OS43UTMzMC4wIDI4NC41NSAzMzYuNTkgMjc0LjY3UTM0My4xNyAyNjQuOCAzNTMuMzggMjU4LjIxUTM2My41OSAyNTEuNjIgMzc2LjEgMjQ4Ljk5UTM4OC42MiAyNDYuMzUgNDAxLjEzIDI0Ni4zNVE0MjAuMjMgMjQ2LjM1IDQzNi4zNyAyNDkuNjVRNDUyLjUxIDI1Mi45NCA0NjUuMDIgMjYwLjg0UTQ3Ny41MyAyNjguNzUgNDg1LjExIDI4Mi41OFE0ODcuMSAyODYuMjEgNDg4LjY2IDI5MC4zNFE0OTQuMCAzMTcuNDkgNTIxLjY2IDMxNy40OUw1NjYuNDUgMzE3LjQ5UTU5NC4xMSAzMTcuNDkgNTkyLjE0IDI4OS44OVE1ODguNTkgMjY2LjQzIDU3OC42MyAyNDguMFE1NjMuMTYgMjE5LjM1IDUzNi44MSAyMDAuOTFRNTEwLjQ3IDE4Mi40NyA0NzYuNTUgMTc0LjIzUTQ0Mi42MyAxNjYuMCA0MDUuNzQgMTY2LjBRMzc0LjEzIDE2Ni4wIDM0Mi41MSAxNzQuNTZRMzEwLjkgMTgzLjEyIDI4NS44NyAyMDAuOTFRMjYwLjg0IDIxOC42OSAyNDUuMzcgMjQ1LjM3UTIyOS44OSAyNzIuMDQgMjI5Ljg5IDMwOC4yN1EyMjkuODkgMzQwLjU0IDI0Mi4wNyAzNjMuMjZRMjU0LjI2IDM4NS45OCAyNzQuMDIgNDAxLjEzUTI5My43OCA0MTYuMjggMzE4LjggNDI1LjgzUTM0My44MyA0MzUuMzggMzcwLjE4IDQ0MS45N1EzOTUuODYgNDQ5LjIxIDQyMC44OSA0NTUuMTRRNDQ1LjkyIDQ2MS4wNyA0NjUuNjggNDY4Ljk3UTQ4NS40NCA0NzYuODggNDk3LjYyIDQ4OC43M1E1MDkuODEgNTAwLjU5IDUwOS44MSA1MTkuNjlRNTA5LjgxIDUzNy40NyA1MDAuNTkgNTQ5LjBRNDkxLjM3IDU2MC41MiA0NzcuNTMgNTY3LjExUTQ2My43IDU3My42OSA0NDcuOSA1NzYuMFE0MzIuMDkgNTc4LjMxIDQxOC4yNiA1NzguMzFRMzk3Ljg0IDU3OC4zMSAzNzguNzQgNTczLjM3UTM1OS42NCA1NjguNDMgMzQ1LjQ4IDU1OC4yMlEzMzEuMzIgNTQ4LjAxIDMyMi43NiA1MzEuNTRRMzE5LjY4IDUyNS42NCAzMTcuNzIgNTE4LjhRMzE0LjE5IDQ5MS4zNyAyODYuNTMgNDkxLjM3WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=');mask-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjQgODI0Ij48cGF0aCBkPSJNMjg2LjUzIDQ5MS4zN0wyNDEuNzQgNDkxLjM3UTIxNC4wOCA0OTEuMzcgMjE1LjU0IDUxOC45OVEyMTguOSA1NDUuMzYgMjI5Ljg5IDU2Ni40NVEyNDYuMzUgNTk4LjA2IDI3NC4zNSA2MTguNDhRMzAyLjM0IDYzOC45IDMzOC44OSA2NDguNDVRMzc1LjQ1IDY1OC4wIDQxNC4zMSA2NTguMFE0NjIuMzkgNjU4LjAgNDk4Ljk0IDY0Ni44UTUzNS40OSA2MzUuNjEgNTYwLjE5IDYxNS41MlE1ODQuODkgNTk1LjQzIDU5Ny40MSA1NjcuNzdRNjA5LjkyIDU0MC4xIDYwOS45MiA1MDcuODNRNjA5LjkyIDQ2OC4zMSA1OTMuMTIgNDQyLjk2UTU3Ni4zMyA0MTcuNiA1NTMuMjggNDAyLjQ1UTUzMC4yMiAzODcuMyA1MDYuODQgMzgwLjM5UTQ4My40NiAzNzMuNDcgNDcwLjI5IDM3MC44NFE0MjYuMTYgMzU5LjY0IDM5OC44MyAzNTIuMzlRMzcxLjQ5IDM0NS4xNSAzNTYuMDIgMzM3LjlRMzQwLjU0IDMzMC42NiAzMzUuMjcgMzIyLjFRMzMwLjAgMzEzLjUzIDMzMC4wIDI5OS43UTMzMC4wIDI4NC41NSAzMzYuNTkgMjc0LjY3UTM0My4xNyAyNjQuOCAzNTMuMzggMjU4LjIxUTM2My41OSAyNTEuNjIgMzc2LjEgMjQ4Ljk5UTM4OC42MiAyNDYuMzUgNDAxLjEzIDI0Ni4zNVE0MjAuMjMgMjQ2LjM1IDQzNi4zNyAyNDkuNjVRNDUyLjUxIDI1Mi45NCA0NjUuMDIgMjYwLjg0UTQ3Ny41MyAyNjguNzUgNDg1LjExIDI4Mi41OFE0ODcuMSAyODYuMjEgNDg4LjY2IDI5MC4zNFE0OTQuMCAzMTcuNDkgNTIxLjY2IDMxNy40OUw1NjYuNDUgMzE3LjQ5UTU5NC4xMSAzMTcuNDkgNTkyLjE0IDI4OS44OVE1ODguNTkgMjY2LjQzIDU3OC42MyAyNDguMFE1NjMuMTYgMjE5LjM1IDUzNi44MSAyMDAuOTFRNTEwLjQ3IDE4Mi40NyA0NzYuNTUgMTc0LjIzUTQ0Mi42MyAxNjYuMCA0MDUuNzQgMTY2LjBRMzc0LjEzIDE2Ni4wIDM0Mi41MSAxNzQuNTZRMzEwLjkgMTgzLjEyIDI4NS44NyAyMDAuOTFRMjYwLjg0IDIxOC42OSAyNDUuMzcgMjQ1LjM3UTIyOS44OSAyNzIuMDQgMjI5Ljg5IDMwOC4yN1EyMjkuODkgMzQwLjU0IDI0Mi4wNyAzNjMuMjZRMjU0LjI2IDM4NS45OCAyNzQuMDIgNDAxLjEzUTI5My43OCA0MTYuMjggMzE4LjggNDI1LjgzUTM0My44MyA0MzUuMzggMzcwLjE4IDQ0MS45N1EzOTUuODYgNDQ5LjIxIDQyMC44OSA0NTUuMTRRNDQ1LjkyIDQ2MS4wNyA0NjUuNjggNDY4Ljk3UTQ4NS40NCA0NzYuODggNDk3LjYyIDQ4OC43M1E1MDkuODEgNTAwLjU5IDUwOS44MSA1MTkuNjlRNTA5LjgxIDUzNy40NyA1MDAuNTkgNTQ5LjBRNDkxLjM3IDU2MC41MiA0NzcuNTMgNTY3LjExUTQ2My43IDU3My42OSA0NDcuOSA1NzYuMFE0MzIuMDkgNTc4LjMxIDQxOC4yNiA1NzguMzFRMzk3Ljg0IDU3OC4zMSAzNzguNzQgNTczLjM3UTM1OS42NCA1NjguNDMgMzQ1LjQ4IDU1OC4yMlEzMzEuMzIgNTQ4LjAxIDMyMi43NiA1MzEuNTRRMzE5LjY4IDUyNS42NCAzMTcuNzIgNTE4LjhRMzE0LjE5IDQ5MS4zNyAyODYuNTMgNDkxLjM3WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=')"></i></div><div class="g g2"><i style="-webkit-mask-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjQgODI0Ij48cGF0aCBkPSJNMjg2LjUzIDQ5MS4zN0wyNDEuNzQgNDkxLjM3UTIxNC4wOCA0OTEuMzcgMjE1LjU0IDUxOC45OVEyMTguOSA1NDUuMzYgMjI5Ljg5IDU2Ni40NVEyNDYuMzUgNTk4LjA2IDI3NC4zNSA2MTguNDhRMzAyLjM0IDYzOC45IDMzOC44OSA2NDguNDVRMzc1LjQ1IDY1OC4wIDQxNC4zMSA2NTguMFE0NjIuMzkgNjU4LjAgNDk4Ljk0IDY0Ni44UTUzNS40OSA2MzUuNjEgNTYwLjE5IDYxNS41MlE1ODQuODkgNTk1LjQzIDU5Ny40MSA1NjcuNzdRNjA5LjkyIDU0MC4xIDYwOS45MiA1MDcuODNRNjA5LjkyIDQ2OC4zMSA1OTMuMTIgNDQyLjk2UTU3Ni4zMyA0MTcuNiA1NTMuMjggNDAyLjQ1UTUzMC4yMiAzODcuMyA1MDYuODQgMzgwLjM5UTQ4My40NiAzNzMuNDcgNDcwLjI5IDM3MC44NFE0MjYuMTYgMzU5LjY0IDM5OC44MyAzNTIuMzlRMzcxLjQ5IDM0NS4xNSAzNTYuMDIgMzM3LjlRMzQwLjU0IDMzMC42NiAzMzUuMjcgMzIyLjFRMzMwLjAgMzEzLjUzIDMzMC4wIDI5OS43UTMzMC4wIDI4NC41NSAzMzYuNTkgMjc0LjY3UTM0My4xNyAyNjQuOCAzNTMuMzggMjU4LjIxUTM2My41OSAyNTEuNjIgMzc2LjEgMjQ4Ljk5UTM4OC42MiAyNDYuMzUgNDAxLjEzIDI0Ni4zNVE0MjAuMjMgMjQ2LjM1IDQzNi4zNyAyNDkuNjVRNDUyLjUxIDI1Mi45NCA0NjUuMDIgMjYwLjg0UTQ3Ny41MyAyNjguNzUgNDg1LjExIDI4Mi41OFE0ODcuMSAyODYuMjEgNDg4LjY2IDI5MC4zNFE0OTQuMCAzMTcuNDkgNTIxLjY2IDMxNy40OUw1NjYuNDUgMzE3LjQ5UTU5NC4xMSAzMTcuNDkgNTkyLjE0IDI4OS44OVE1ODguNTkgMjY2LjQzIDU3OC42MyAyNDguMFE1NjMuMTYgMjE5LjM1IDUzNi44MSAyMDAuOTFRNTEwLjQ3IDE4Mi40NyA0NzYuNTUgMTc0LjIzUTQ0Mi42MyAxNjYuMCA0MDUuNzQgMTY2LjBRMzc0LjEzIDE2Ni4wIDM0Mi41MSAxNzQuNTZRMzEwLjkgMTgzLjEyIDI4NS44NyAyMDAuOTFRMjYwLjg0IDIxOC42OSAyNDUuMzcgMjQ1LjM3UTIyOS44OSAyNzIuMDQgMjI5Ljg5IDMwOC4yN1EyMjkuODkgMzQwLjU0IDI0Mi4wNyAzNjMuMjZRMjU0LjI2IDM4NS45OCAyNzQuMDIgNDAxLjEzUTI5My43OCA0MTYuMjggMzE4LjggNDI1LjgzUTM0My44MyA0MzUuMzggMzcwLjE4IDQ0MS45N1EzOTUuODYgNDQ5LjIxIDQyMC44OSA0NTUuMTRRNDQ1LjkyIDQ2MS4wNyA0NjUuNjggNDY4Ljk3UTQ4NS40NCA0NzYuODggNDk3LjYyIDQ4OC43M1E1MDkuODEgNTAwLjU5IDUwOS44MSA1MTkuNjlRNTA5LjgxIDUzNy40NyA1MDAuNTkgNTQ5LjBRNDkxLjM3IDU2MC41MiA0NzcuNTMgNTY3LjExUTQ2My43IDU3My42OSA0NDcuOSA1NzYuMFE0MzIuMDkgNTc4LjMxIDQxOC4yNiA1NzguMzFRMzk3Ljg0IDU3OC4zMSAzNzguNzQgNTczLjM3UTM1OS42NCA1NjguNDMgMzQ1LjQ4IDU1OC4yMlEzMzEuMzIgNTQ4LjAxIDMyMi43NiA1MzEuNTRRMzE5LjY4IDUyNS42NCAzMTcuNzIgNTE4LjhRMzE0LjE5IDQ5MS4zNyAyODYuNTMgNDkxLjM3WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==');mask-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjQgODI0Ij48cGF0aCBkPSJNMjg2LjUzIDQ5MS4zN0wyNDEuNzQgNDkxLjM3UTIxNC4wOCA0OTEuMzcgMjE1LjU0IDUxOC45OVEyMTguOSA1NDUuMzYgMjI5Ljg5IDU2Ni40NVEyNDYuMzUgNTk4LjA2IDI3NC4zNSA2MTguNDhRMzAyLjM0IDYzOC45IDMzOC44OSA2NDguNDVRMzc1LjQ1IDY1OC4wIDQxNC4zMSA2NTguMFE0NjIuMzkgNjU4LjAgNDk4Ljk0IDY0Ni44UTUzNS40OSA2MzUuNjEgNTYwLjE5IDYxNS41MlE1ODQuODkgNTk1LjQzIDU5Ny40MSA1NjcuNzdRNjA5LjkyIDU0MC4xIDYwOS45MiA1MDcuODNRNjA5LjkyIDQ2OC4zMSA1OTMuMTIgNDQyLjk2UTU3Ni4zMyA0MTcuNiA1NTMuMjggNDAyLjQ1UTUzMC4yMiAzODcuMyA1MDYuODQgMzgwLjM5UTQ4My40NiAzNzMuNDcgNDcwLjI5IDM3MC44NFE0MjYuMTYgMzU5LjY0IDM5OC44MyAzNTIuMzlRMzcxLjQ5IDM0NS4xNSAzNTYuMDIgMzM3LjlRMzQwLjU0IDMzMC42NiAzMzUuMjcgMzIyLjFRMzMwLjAgMzEzLjUzIDMzMC4wIDI5OS43UTMzMC4wIDI4NC41NSAzMzYuNTkgMjc0LjY3UTM0My4xNyAyNjQuOCAzNTMuMzggMjU4LjIxUTM2My41OSAyNTEuNjIgMzc2LjEgMjQ4Ljk5UTM4OC42MiAyNDYuMzUgNDAxLjEzIDI0Ni4zNVE0MjAuMjMgMjQ2LjM1IDQzNi4zNyAyNDkuNjVRNDUyLjUxIDI1Mi45NCA0NjUuMDIgMjYwLjg0UTQ3Ny41MyAyNjguNzUgNDg1LjExIDI4Mi41OFE0ODcuMSAyODYuMjEgNDg4LjY2IDI5MC4zNFE0OTQuMCAzMTcuNDkgNTIxLjY2IDMxNy40OUw1NjYuNDUgMzE3LjQ5UTU5NC4xMSAzMTcuNDkgNTkyLjE0IDI4OS44OVE1ODguNTkgMjY2LjQzIDU3OC42MyAyNDguMFE1NjMuMTYgMjE5LjM1IDUzNi44MSAyMDAuOTFRNTEwLjQ3IDE4Mi40NyA0NzYuNTUgMTc0LjIzUTQ0Mi42MyAxNjYuMCA0MDUuNzQgMTY2LjBRMzc0LjEzIDE2Ni4wIDM0Mi41MSAxNzQuNTZRMzEwLjkgMTgzLjEyIDI4NS44NyAyMDAuOTFRMjYwLjg0IDIxOC42OSAyNDUuMzcgMjQ1LjM3UTIyOS44OSAyNzIuMDQgMjI5Ljg5IDMwOC4yN1EyMjkuODkgMzQwLjU0IDI0Mi4wNyAzNjMuMjZRMjU0LjI2IDM4NS45OCAyNzQuMDIgNDAxLjEzUTI5My43OCA0MTYuMjggMzE4LjggNDI1LjgzUTM0My44MyA0MzUuMzggMzcwLjE4IDQ0MS45N1EzOTUuODYgNDQ5LjIxIDQyMC44OSA0NTUuMTRRNDQ1LjkyIDQ2MS4wNyA0NjUuNjggNDY4Ljk3UTQ4NS40NCA0NzYuODggNDk3LjYyIDQ4OC43M1E1MDkuODEgNTAwLjU5IDUwOS44MSA1MTkuNjlRNTA5LjgxIDUzNy40NyA1MDAuNTkgNTQ5LjBRNDkxLjM3IDU2MC41MiA0NzcuNTMgNTY3LjExUTQ2My43IDU3My42OSA0NDcuOSA1NzYuMFE0MzIuMDkgNTc4LjMxIDQxOC4yNiA1NzguMzFRMzk3Ljg0IDU3OC4zMSAzNzguNzQgNTczLjM3UTM1OS42NCA1NjguNDMgMzQ1LjQ4IDU1OC4yMlEzMzEuMzIgNTQ4LjAxIDMyMi43NiA1MzEuNTRRMzE5LjY4IDUyNS42NCAzMTcuNzIgNTE4LjhRMzE0LjE5IDQ5MS4zNyAyODYuNTMgNDkxLjM3WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')"></i></div><div class="g"><i style="-webkit-mask-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjQgODI0Ij48cGF0aCBkPSJNMjg2LjUzIDQ5MS4zN0wyNDEuNzQgNDkxLjM3UTIxNC4wOCA0OTEuMzcgMjE1LjU0IDUxOC45OVEyMTguOSA1NDUuMzYgMjI5Ljg5IDU2Ni40NVEyNDYuMzUgNTk4LjA2IDI3NC4zNSA2MTguNDhRMzAyLjM0IDYzOC45IDMzOC44OSA2NDguNDVRMzc1LjQ1IDY1OC4wIDQxNC4zMSA2NTguMFE0NjIuMzkgNjU4LjAgNDk4Ljk0IDY0Ni44UTUzNS40OSA2MzUuNjEgNTYwLjE5IDYxNS41MlE1ODQuODkgNTk1LjQzIDU5Ny40MSA1NjcuNzdRNjA5LjkyIDU0MC4xIDYwOS45MiA1MDcuODNRNjA5LjkyIDQ2OC4zMSA1OTMuMTIgNDQyLjk2UTU3Ni4zMyA0MTcuNiA1NTMuMjggNDAyLjQ1UTUzMC4yMiAzODcuMyA1MDYuODQgMzgwLjM5UTQ4My40NiAzNzMuNDcgNDcwLjI5IDM3MC44NFE0MjYuMTYgMzU5LjY0IDM5OC44MyAzNTIuMzlRMzcxLjQ5IDM0NS4xNSAzNTYuMDIgMzM3LjlRMzQwLjU0IDMzMC42NiAzMzUuMjcgMzIyLjFRMzMwLjAgMzEzLjUzIDMzMC4wIDI5OS43UTMzMC4wIDI4NC41NSAzMzYuNTkgMjc0LjY3UTM0My4xNyAyNjQuOCAzNTMuMzggMjU4LjIxUTM2My41OSAyNTEuNjIgMzc2LjEgMjQ4Ljk5UTM4OC42MiAyNDYuMzUgNDAxLjEzIDI0Ni4zNVE0MjAuMjMgMjQ2LjM1IDQzNi4zNyAyNDkuNjVRNDUyLjUxIDI1Mi45NCA0NjUuMDIgMjYwLjg0UTQ3Ny41MyAyNjguNzUgNDg1LjExIDI4Mi41OFE0ODcuMSAyODYuMjEgNDg4LjY2IDI5MC4zNFE0OTQuMCAzMTcuNDkgNTIxLjY2IDMxNy40OUw1NjYuNDUgMzE3LjQ5UTU5NC4xMSAzMTcuNDkgNTkyLjE0IDI4OS44OVE1ODguNTkgMjY2LjQzIDU3OC42MyAyNDguMFE1NjMuMTYgMjE5LjM1IDUzNi44MSAyMDAuOTFRNTEwLjQ3IDE4Mi40NyA0NzYuNTUgMTc0LjIzUTQ0Mi42MyAxNjYuMCA0MDUuNzQgMTY2LjBRMzc0LjEzIDE2Ni4wIDM0Mi41MSAxNzQuNTZRMzEwLjkgMTgzLjEyIDI4NS44NyAyMDAuOTFRMjYwLjg0IDIxOC42OSAyNDUuMzcgMjQ1LjM3UTIyOS44OSAyNzIuMDQgMjI5Ljg5IDMwOC4yN1EyMjkuODkgMzQwLjU0IDI0Mi4wNyAzNjMuMjZRMjU0LjI2IDM4NS45OCAyNzQuMDIgNDAxLjEzUTI5My43OCA0MTYuMjggMzE4LjggNDI1LjgzUTM0My44MyA0MzUuMzggMzcwLjE4IDQ0MS45N1EzOTUuODYgNDQ5LjIxIDQyMC44OSA0NTUuMTRRNDQ1LjkyIDQ2MS4wNyA0NjUuNjggNDY4Ljk3UTQ4NS40NCA0NzYuODggNDk3LjYyIDQ4OC43M1E1MDkuODEgNTAwLjU5IDUwOS44MSA1MTkuNjlRNTA5LjgxIDUzNy40NyA1MDAuNTkgNTQ5LjBRNDkxLjM3IDU2MC41MiA0NzcuNTMgNTY3LjExUTQ2My43IDU3My42OSA0NDcuOSA1NzYuMFE0MzIuMDkgNTc4LjMxIDQxOC4yNiA1NzguMzFRMzk3Ljg0IDU3OC4zMSAzNzguNzQgNTczLjM3UTM1OS42NCA1NjguNDMgMzQ1LjQ4IDU1OC4yMlEzMzEuMzIgNTQ4LjAxIDMyMi43NiA1MzEuNTRRMzE5LjY4IDUyNS42NCAzMTcuNzIgNTE4LjhRMzE0LjE5IDQ5MS4zNyAyODYuNTMgNDkxLjM3WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==');mask-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjQgODI0Ij48cGF0aCBkPSJNMjg2LjUzIDQ5MS4zN0wyNDEuNzQgNDkxLjM3UTIxNC4wOCA0OTEuMzcgMjE1LjU0IDUxOC45OVEyMTguOSA1NDUuMzYgMjI5Ljg5IDU2Ni40NVEyNDYuMzUgNTk4LjA2IDI3NC4zNSA2MTguNDhRMzAyLjM0IDYzOC45IDMzOC44OSA2NDguNDVRMzc1LjQ1IDY1OC4wIDQxNC4zMSA2NTguMFE0NjIuMzkgNjU4LjAgNDk4Ljk0IDY0Ni44UTUzNS40OSA2MzUuNjEgNTYwLjE5IDYxNS41MlE1ODQuODkgNTk1LjQzIDU5Ny40MSA1NjcuNzdRNjA5LjkyIDU0MC4xIDYwOS45MiA1MDcuODNRNjA5LjkyIDQ2OC4zMSA1OTMuMTIgNDQyLjk2UTU3Ni4zMyA0MTcuNiA1NTMuMjggNDAyLjQ1UTUzMC4yMiAzODcuMyA1MDYuODQgMzgwLjM5UTQ4My40NiAzNzMuNDcgNDcwLjI5IDM3MC44NFE0MjYuMTYgMzU5LjY0IDM5OC44MyAzNTIuMzlRMzcxLjQ5IDM0NS4xNSAzNTYuMDIgMzM3LjlRMzQwLjU0IDMzMC42NiAzMzUuMjcgMzIyLjFRMzMwLjAgMzEzLjUzIDMzMC4wIDI5OS43UTMzMC4wIDI4NC41NSAzMzYuNTkgMjc0LjY3UTM0My4xNyAyNjQuOCAzNTMuMzggMjU4LjIxUTM2My41OSAyNTEuNjIgMzc2LjEgMjQ4Ljk5UTM4OC42MiAyNDYuMzUgNDAxLjEzIDI0Ni4zNVE0MjAuMjMgMjQ2LjM1IDQzNi4zNyAyNDkuNjVRNDUyLjUxIDI1Mi45NCA0NjUuMDIgMjYwLjg0UTQ3Ny41MyAyNjguNzUgNDg1LjExIDI4Mi41OFE0ODcuMSAyODYuMjEgNDg4LjY2IDI5MC4zNFE0OTQuMCAzMTcuNDkgNTIxLjY2IDMxNy40OUw1NjYuNDUgMzE3LjQ5UTU5NC4xMSAzMTcuNDkgNTkyLjE0IDI4OS44OVE1ODguNTkgMjY2LjQzIDU3OC42MyAyNDguMFE1NjMuMTYgMjE5LjM1IDUzNi44MSAyMDAuOTFRNTEwLjQ3IDE4Mi40NyA0NzYuNTUgMTc0LjIzUTQ0Mi42MyAxNjYuMCA0MDUuNzQgMTY2LjBRMzc0LjEzIDE2Ni4wIDM0Mi41MSAxNzQuNTZRMzEwLjkgMTgzLjEyIDI4NS44NyAyMDAuOTFRMjYwLjg0IDIxOC42OSAyNDUuMzcgMjQ1LjM3UTIyOS44OSAyNzIuMDQgMjI5Ljg5IDMwOC4yN1EyMjkuODkgMzQwLjU0IDI0Mi4wNyAzNjMuMjZRMjU0LjI2IDM4NS45OCAyNzQuMDIgNDAxLjEzUTI5My43OCA0MTYuMjggMzE4LjggNDI1LjgzUTM0My44MyA0MzUuMzggMzcwLjE4IDQ0MS45N1EzOTUuODYgNDQ5LjIxIDQyMC44OSA0NTUuMTRRNDQ1LjkyIDQ2MS4wNyA0NjUuNjggNDY4Ljk3UTQ4NS40NCA0NzYuODggNDk3LjYyIDQ4OC43M1E1MDkuODEgNTAwLjU5IDUwOS44MSA1MTkuNjlRNTA5LjgxIDUzNy40NyA1MDAuNTkgNTQ5LjBRNDkxLjM3IDU2MC41MiA0NzcuNTMgNTY3LjExUTQ2My43IDU3My42OSA0NDcuOSA1NzYuMFE0MzIuMDkgNTc4LjMxIDQxOC4yNiA1NzguMzFRMzk3Ljg0IDU3OC4zMSAzNzguNzQgNTczLjM3UTM1OS42NCA1NjguNDMgMzQ1LjQ4IDU1OC4yMlEzMzEuMzIgNTQ4LjAxIDMyMi43NiA1MzEuNTRRMzE5LjY4IDUyNS42NCAzMTcuNzIgNTE4LjhRMzE0LjE5IDQ5MS4zNyAyODYuNTMgNDkxLjM3WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')"></i></div><svg class="core" viewBox="0 0 824 824" aria-hidden="true"><path d="M286.53 491.37L241.74 491.37Q214.08 491.37 215.54 518.99Q218.9 545.36 229.89 566.45Q246.35 598.06 274.35 618.48Q302.34 638.9 338.89 648.45Q375.45 658.0 414.31 658.0Q462.39 658.0 498.94 646.8Q535.49 635.61 560.19 615.52Q584.89 595.43 597.41 567.77Q609.92 540.1 609.92 507.83Q609.92 468.31 593.12 442.96Q576.33 417.6 553.28 402.45Q530.22 387.3 506.84 380.39Q483.46 373.47 470.29 370.84Q426.16 359.64 398.83 352.39Q371.49 345.15 356.02 337.9Q340.54 330.66 335.27 322.1Q330.0 313.53 330.0 299.7Q330.0 284.55 336.59 274.67Q343.17 264.8 353.38 258.21Q363.59 251.62 376.1 248.99Q388.62 246.35 401.13 246.35Q420.23 246.35 436.37 249.65Q452.51 252.94 465.02 260.84Q477.53 268.75 485.11 282.58Q487.1 286.21 488.66 290.34Q494.0 317.49 521.66 317.49L566.45 317.49Q594.11 317.49 592.14 289.89Q588.59 266.43 578.63 248.0Q563.16 219.35 536.81 200.91Q510.47 182.47 476.55 174.23Q442.63 166.0 405.74 166.0Q374.13 166.0 342.51 174.56Q310.9 183.12 285.87 200.91Q260.84 218.69 245.37 245.37Q229.89 272.04 229.89 308.27Q229.89 340.54 242.07 363.26Q254.26 385.98 274.02 401.13Q293.78 416.28 318.8 425.83Q343.83 435.38 370.18 441.97Q395.86 449.21 420.89 455.14Q445.92 461.07 465.68 468.97Q485.44 476.88 497.62 488.73Q509.81 500.59 509.81 519.69Q509.81 537.47 500.59 549.0Q491.37 560.52 477.53 567.11Q463.7 573.69 447.9 576.0Q432.09 578.31 418.26 578.31Q397.84 578.31 378.74 573.37Q359.64 568.43 345.48 558.22Q331.32 548.01 322.76 531.54Q319.68 525.64 317.72 518.8Q314.19 491.37 286.53 491.37Z"/></svg></div><span>Spoon Software</span></a>
+  </div>
+</header>
+<main class="doc wrap dl">
+  <p class="crumb"><a href="/">Spoon Software apps</a></p>
+  <h1>Fix non manifold STL files on a Mac</h1>
+  <p class="meta">For macOS 26 or later on Apple silicon</p>
+  <p class="lead">Your slicer says the model is not manifold, has open edges or has errors. The print fails, has gaps, or the slicer fills the model in the wrong places.</p>
+
+  <h2>Why this happens</h2>
+  <p>An STL file is a list of triangles. For a good print, the triangles must close the model with no gaps, and each edge must touch exactly two triangles. Exports from many 3D programs and downloads from model sites often have holes, loose edges, triangles that face the wrong way, or duplicate and empty triangles. A slicer cannot tell what is inside and what is outside such a model.</p>
+
+  <h2>The fix: STLFix</h2>
+  <ol>
+    <li>Drop the STL file on the STLFix window. STLFix lists the problems it finds: holes, naked and non manifold edges, flipped, duplicate and empty faces.</li>
+    <li>Click <b>Repair</b>. STLFix closes flat and curved holes and turns the faces the right way.</li>
+    <li>Compare the original and the repaired mesh in 3D, with wireframe and dimensions.</li>
+    <li>Save a new STL file. Your original file stays unchanged.</li>
+  </ol>
+  <p>Everything runs on your Mac. Your models never go to a server.</p>
+
+  <p class="dl-btn"><a class="pill" href="/download/stlfix/">Try STLFix free for 7 days</a><span>Then <span>$9</span> once. No subscription.</span></p>
+
+  <h2>Questions</h2>
+  <p><b>Which slicers can open the repaired file?</b> The result is a standard STL file. Any slicer can open it.</p>
+  <p>More: the <a href="/manual/stlfix/">STLFix user manual</a>. Questions: <a href="mailto:support@spoon.com.br">support@spoon.com.br</a>.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="row"><span>© 2026 Spoon Software. All rights reserved.</span><nav aria-label="Site"><a href="/">Apps</a><a href="/bundle/">Bundle</a><a href="/company/">Spoon Software</a><a href="/privacy/">Privacy Policy</a><a href="#" id="cookie-settings">Cookies</a></nav></div>
+  </div>
+</footer>
+<style>
+[data-mac-only][hidden],[data-phone-only][hidden]{display:none!important}
+.dl-phone{margin:32px 0 8px;padding:18px 20px;border-radius:18px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line)}
+.dl-phone .dl-btn{margin:14px 0 0}
+.dl-phone button.pill{font-size:17px;padding:11px 24px}
+</style>
+<script>
+(function(){
+  /* Phones and tablets cannot install a Mac app: offer to send the page to the Mac instead.
+     An iPad reports itself as a Mac, but it has a touch screen. */
+  var ua=navigator.userAgent||"";
+  var phone=/iPhone|iPod|Android|Mobile/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(/iPad/.test(ua));
+  if(phone){
+    document.querySelectorAll("[data-mac-only]").forEach(function(el){el.hidden=true});
+    document.querySelectorAll("[data-phone-only]").forEach(function(el){el.hidden=false});
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("[data-send-link]");if(!b)return;
+    var status=document.querySelector("[data-send-status]");
+    var url=location.origin+location.pathname,title=document.title;
+    function copied(ok){if(status)status.textContent=ok?"Link copied. Paste it in a message to yourself.":url}
+    if(navigator.share){navigator.share({title:title,text:"Open this on your Mac:",url:url}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){copied(true)},function(){copied(false)})}
+    else copied(false);
+  });
+})();
+</script>
+<script>/* Visit counter: page path only, no cookies, no personal data. */if(location.hostname==="spoon.com.br"&&navigator.sendBeacon){navigator.sendBeacon("https://spoon-license.spoonsoftware.workers.dev/visit",new Blob([location.pathname],{type:"text/plain"}))}</script>
+<style>
+.consent{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1000;max-width:560px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--tile);color:var(--ink);font-size:14px;line-height:1.4;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.consent[hidden]{display:none}
+.consent p{flex:1 1 280px;margin:0}
+.consent div{display:flex;gap:8px;margin-left:auto}
+.consent button{min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:980px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+</style>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>With your OK, we use Google, the Meta Pixel and the Reddit Pixel to measure our ads. <a href="/privacy/#website">Privacy Policy</a></p>
+  <div><button type="button" data-consent="no">Decline</button><button type="button" data-consent="yes">Accept</button></div>
+</div>
+<script>
+(function(){
+  var KEY="spoon-consent-3",PIXEL="1867919934360605",REDDIT="a2_k00cwevu8yrm",GTM="GTM-NNHRK976",PURCHASE=null;
+  var box=document.getElementById("consent"),loaded=false;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function drop(k){try{localStorage.removeItem(k)}catch(e){}}
+  function start(){
+    if(loaded)return;loaded=true;
+    // Google Tag Manager, also only after consent. The container's Google tag counts the page view.
+    var dl=window.dataLayer=window.dataLayer||[];function gtag(){dl.push(arguments)}
+    gtag("consent","default",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});
+    dl.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+    var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtm.js?id="+GTM;document.head.appendChild(g);
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init",PIXEL);fbq("track","PageView");
+    !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js";t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
+    rdt("init",REDDIT);rdt("track","PageVisit");
+    if(PURCHASE){var done="spoon-purchase:"+location.pathname;if(!get(done)){put(done,"1");dl.push({event:"purchase",value:PURCHASE.value,currency:PURCHASE.currency,content_name:PURCHASE.content_name,ecommerce:{value:PURCHASE.value,currency:PURCHASE.currency,items:[{item_name:PURCHASE.content_name,price:PURCHASE.value,quantity:1}]}});fbq("track","Purchase",PURCHASE);rdt("track","Purchase",{currency:PURCHASE.currency,value:PURCHASE.value,itemCount:1})}}
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target.closest&&e.target.closest("a,button");if(!t)return;
+    var c=t.getAttribute("data-consent");
+    if(c){put(KEY,c);box.hidden=true;if(c==="yes")start();else if(loaded)location.reload();return}
+    if(t.id==="cookie-settings"){e.preventDefault();drop(KEY);box.hidden=false;return}
+    if(loaded&&t.href&&t.href.indexOf("buy.stripe.com")>-1)fbq("track","InitiateCheckout",{content_name:t.getAttribute("aria-label")||t.textContent});
+    // A trial download starts: lets the ads optimize for downloads, not only for link clicks.
+    if(loaded&&t.hasAttribute("data-trial")){fbq("track","StartTrial",{content_name:t.getAttribute("data-trial"),value:0,currency:"USD"});rdt("track","SignUp");window.dataLayer.push({event:"trial_download",app_name:t.getAttribute("data-trial")})}
+    // A phone visitor sends the page to their Mac.
+    if(loaded&&t.hasAttribute("data-send-link"))fbq("track","Lead",{content_name:document.title});
+  });
+  var s=get(KEY);if(s==="yes")start();else if(s!=="no")box.hidden=false;
+})();
+</script>
