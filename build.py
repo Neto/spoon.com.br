@@ -257,7 +257,7 @@ for rel, (app, icon, zip_name, size) in DOWNLOADS.items():
 # (totals only) and sends the visitor on to the zip.
 trial = (src / "trial.html").read_text()
 # STLFix sells only through the license server, which shows the key and links back to this page.
-TRIAL_ONLY = {"STLFix": ("STLFix-1.3.zip", "3.0 MB")}
+TRIAL_ONLY = {"STLFix": ("STLFix-1.3.1.zip", "3.1 MB")}
 for app, icon in (("Spin", "{{SPIN}}"), ("Grabb", "{{Grabb}}"), ("STLFix", "{{STLFIX}}")):
     zip_name, size = TRIAL_ONLY.get(app) or next((z, s) for a, _, z, s in DOWNLOADS.values() if a == app)
     page = (trial.replace("{{APP}}", app).replace("{{ICON}}", icon)
