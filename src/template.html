@@ -68,9 +68,11 @@ section[id],main[id]{scroll-margin-top:72px}
 
 /* app tiles: hover or focus raises a curtain with more about the app; a click goes to its box */
 .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px;text-align:center}
-/* seven apps: 7 across on a wide screen; below that 3 or 2 across, with the last tile centered */
-@media (min-width:560px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1100px){.apps{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+/* 8 apps: 2, 4 or 8 in a row, so no row is ever left incomplete. */
+@media (min-width:700px){.apps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* the row of 8 is wider than the page column (1048px), so the hover text still fits */
+@media (min-width:1250px){.apps{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-inline:-76px}
+  .apps .app-tile{min-height:350px}
   .app-tile{padding:28px 10px 24px;border-radius:22px}
   .app-tile img{width:88px}
   .app-tile .name{font-size:20px}
@@ -78,9 +80,6 @@ section[id],main[id]{scroll-margin-top:72px}
   .app-tile .price{font-size:19px}
   .app-tile .curtain{padding:18px 12px}
   .app-tile .curtain .info,.app-tile .more{font-size:14px}}
-@media (max-width:1099px){.apps .app-tile:last-child:nth-child(3n+1){grid-column:2}}
-@media (max-width:559px){.apps .app-tile:last-child:nth-child(3n+1){grid-column:auto}
-  .apps .app-tile:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 8px)}}
 .app-tile{position:relative;overflow:hidden;background:var(--tile);border-radius:26px;padding:34px 18px 30px;min-height:268px;
   display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .app-tile:hover,.app-tile:focus-visible{text-decoration:none}
