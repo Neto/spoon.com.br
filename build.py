@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the site from src/.
 
-src/template.html  -> index.html          (sales page: Spin, Grabb, STLFix, Gist, ReelScroll, Cena and SoundOut)
+src/template.html  -> index.html          (sales page: Spin, Grabb, STLFix, Gist, ReelScroll, Cena, SoundOut and Vidro)
 src/company.html   -> company/index.html  (Spoon Software home)
 src/privacy.html   -> privacy/index.html  (Privacy Policy)
 
@@ -25,7 +25,7 @@ def data_uri(name):
 ICONS = {"{{SPIN}}": data_uri("spin.png"), "{{Grabb}}": data_uri("grabb.png"), "{{GIST}}": data_uri("gist.png"),
          "{{REELSCROLL}}": data_uri("reelscroll.png"),
          "{{CENA}}": data_uri("cena.png"), "{{STLFIX}}": data_uri("stlfix.png"),
-         "{{SOUNDOUT}}": data_uri("soundout.png")}
+         "{{SOUNDOUT}}": data_uri("soundout.png"), "{{VIDRO}}": data_uri("vidro.png")}
 
 
 # Header on every page: the small Spoon logo and the "spoon." wordmark on the left.
@@ -129,7 +129,7 @@ PAGE_CSS = """
 
 # Free apps: the buttons on the sales page download the zip at once, through the trial counter.
 TRIAL_COUNTER = "https://spoon-license.spoonsoftware.workers.dev/trial/"
-FREE_ZIPS = {"gist": "Gist-1.3.1.zip", "reelscroll": "ReelScroll-1.0.4.zip", "cena": "Cena-1.2.0.zip"}
+FREE_ZIPS = {"gist": "Gist-1.3.1.zip", "reelscroll": "ReelScroll-1.0.4.zip", "cena": "Cena-1.2.0.zip", "vidro": "Vidro-1.0.0.zip"}
 FREE_DL = {"{{%s_DL}}" % app.upper(): f"{TRIAL_COUNTER}{app}?f={zip_name}" for app, zip_name in FREE_ZIPS.items()}
 
 
@@ -189,8 +189,9 @@ write("index.html", HEAD.format(
                 "ReelScroll moves Instagram Reels on when a video ends, for free. "
                 "Cena saves your open apps and windows as scenes, for free. "
                 "SoundOut makes the volume keys work on any speaker. "
+                "Vidro turns your cursor into liquid glass, for free. "
                 "Small Mac apps for simple tasks.",
-    og_title="Spin, Grabb, STLFix, Gist, ReelScroll, Cena and SoundOut") + fill(body) + "\n")
+    og_title="Spin, Grabb, STLFix, Gist, ReelScroll, Cena, SoundOut and Vidro") + fill(body) + "\n")
 
 # Shared base: colour tokens, type, links, layout and hero, plus the footer rules.
 style = template[template.index("<style>") + len("<style>"):template.index("</style>")]
@@ -201,13 +202,13 @@ css = "<style>\n" + base + footer_css + PAGE_CSS + "</style>\n"
 
 pages = {
     "company/index.html": ("company.html",
-                           "Spoon Software makes small Mac apps for simple tasks: Spin, Grabb, STLFix, Gist, ReelScroll, Cena and SoundOut.",
+                           "Spoon Software makes small Mac apps for simple tasks: Spin, Grabb, STLFix, Gist, ReelScroll, Cena, SoundOut and Vidro.",
                            "Spoon Software"),
     "bundle/index.html": ("bundle.html",
                           "Spin and Grabb together for 15 dollars, once. Both Mac apps with lifetime upgrades.",
                           "Spin and Grabb Bundle"),
     "privacy/index.html": ("privacy.html",
-                           "How Spoon Software handles your data in Spin, Grabb, STLFix, Gist, ReelScroll, Cena, SoundOut and on this website.",
+                           "How Spoon Software handles your data in Spin, Grabb, STLFix, Gist, ReelScroll, Cena, SoundOut, Vidro and on this website.",
                            "Privacy Policy · Spoon Software"),
 }
 for rel, (name, description, og_title) in pages.items():
@@ -267,6 +268,14 @@ page = ((src / "free-cena.html").read_text().replace("{{APP}}", "Cena").replace(
 write("download/cena/index.html", HEAD.format(description="Download Cena for Mac, free.", og_title="Download Cena")
       + css + fill(page) + FOOTER)
 
+# Vidro is free as well, counted as "vidro".
+VIDRO_ZIP, VIDRO_SIZE = FREE_ZIPS["vidro"], "2.5 MB"
+page = ((src / "free-vidro.html").read_text().replace("{{APP}}", "Vidro").replace("{{ICON}}", "{{VIDRO}}")
+        .replace("{{TRIAL_URL}}", f"{TRIAL_COUNTER}vidro?f={VIDRO_ZIP}")
+        .replace("{{ZIP_NAME}}", VIDRO_ZIP).replace("{{SIZE}}", VIDRO_SIZE))
+write("download/vidro/index.html", HEAD.format(description="Download Vidro for Mac, free.", og_title="Download Vidro")
+      + css + fill(page) + FOOTER)
+
 # SoundOut is paid (18 dollars, 7 day trial). Its download page also counts trials, as "soundout",
 # and keeps the BlackHole setup steps.
 SOUND_ZIP, SOUND_SIZE = "SoundOut-2.4.0.zip", "2.6 MB"
@@ -302,7 +311,7 @@ for slug, description in PROBLEMS.items():
 
 # Sitemap: public pages only. The /get/ download pages after payment stay out on purpose.
 PUBLIC = (["", "bundle/", "company/", "privacy/"]
-          + [f"download/{a}/" for a in ("spin", "grabb", "stlfix", "gist", "reelscroll", "cena", "soundout")]
+          + [f"download/{a}/" for a in ("spin", "grabb", "stlfix", "gist", "reelscroll", "cena", "soundout", "vidro")]
           + [f"manual/{d.name}/" for d in sorted((root / "manual").iterdir()) if (d / "index.html").exists()]
           + [f"{slug}/" for slug in PROBLEMS])
 (root / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'

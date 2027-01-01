@@ -1,21 +1,21 @@
 <meta charset="utf-8">
 <meta name="facebook-domain-verification" content="1gtfl1ik5s4ryik4ktzvzjawohm730">
-<title>Spin, Grabb, STLFix, Gist, ReelScroll, Cena and SoundOut</title>
+<title>Spin, Grabb, STLFix, Gist, ReelScroll, Cena, SoundOut and Vidro</title>
 <style>
 /* Layout: Apple-style Mac app store page. Glass nav, centered hero, one section per app (copy + looping demo player + buy box), FAQ, footer */
 :root{
   --bg:#f5f5f7; --tile:#ffffff; --ink:#1d1d1f; --ink-2:#6e6e73; --line:#d2d2d7;
   --link:#0066cc; --btn:#0071e3; --btn-ink:#ffffff;
-  --spin:#ff3d9a; --grabb:#5b3df5; --gist:#0a9a8a; --reel:#d9480f; --wt:#1a9f53; --cena:#c8102e; --sound:#b26b00; --ok:#1f9d55; 
+  --spin:#ff3d9a; --grabb:#5b3df5; --gist:#0a9a8a; --reel:#d9480f; --wt:#1a9f53; --cena:#c8102e; --sound:#b26b00; --vidro:#3a6ea5; --ok:#1f9d55; 
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#000000; --tile:#161617; --ink:#f5f5f7; --ink-2:#a1a1a6; --line:#424245;
-  --link:#2997ff; --spin:#ff5aac; --grabb:#8c78ff; --gist:#35d0bd; --reel:#ff8a4c; --wt:#3ddc84; --cena:#ff5c6c; --sound:#ffb340; --ok:#30d158;  color-scheme:dark;
+  --link:#2997ff; --spin:#ff5aac; --grabb:#8c78ff; --gist:#35d0bd; --reel:#ff8a4c; --wt:#3ddc84; --cena:#ff5c6c; --sound:#ffb340; --vidro:#6fb1ff; --ok:#30d158;  color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#000000; --tile:#161617; --ink:#f5f5f7; --ink-2:#a1a1a6; --line:#424245;
-  --link:#2997ff; --spin:#ff5aac; --grabb:#8c78ff; --gist:#35d0bd; --reel:#ff8a4c; --wt:#3ddc84; --cena:#ff5c6c; --sound:#ffb340; --ok:#30d158;  color-scheme:dark;
+  --link:#2997ff; --spin:#ff5aac; --grabb:#8c78ff; --gist:#35d0bd; --reel:#ff8a4c; --wt:#3ddc84; --cena:#ff5c6c; --sound:#ffb340; --vidro:#6fb1ff; --ok:#30d158;  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -128,6 +128,7 @@ section[id],main[id]{scroll-margin-top:72px}
 #reelscroll .tagline{color:var(--reel)}
 #cena .tagline{color:var(--cena)}
 #soundout .tagline{color:var(--sound)}
+#vidro .tagline{color:var(--vidro)}
 .copy .what{color:var(--ink-2)}
 .copy ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
 .copy li{display:grid;grid-template-columns:18px 1fr;gap:10px}
@@ -507,6 +508,42 @@ footer nav a{color:var(--ink-2)}
     </div>
   </section>
 
+  <section class="app rev" id="vidro">
+    <div class="wrap">
+      <div class="app-card">
+        <div class="app-head">
+          <img class="ico" src="{{VIDRO}}" alt="Vidro icon" width="84" height="84">
+          <div><h2>Vidro</h2>
+          <p class="tagline">Your cursor, made of glass.</p></div>
+        </div>
+        <div class="copy">
+          <p class="what">Vidro replaces the Mac pointer with a drop of liquid glass. It bends what is under it, moves like a liquid and still changes into a text cursor, a hand or a resize arrow when it should.</p>
+          <ul>
+            <li>Set the size, how much the glass bends and how fluid it moves</li>
+            <li>Works on every display</li>
+            <li>Lives in the menu bar and the Dock, with a switch to turn it off</li>
+            <li>Over the Dock, macOS shows its own pointer</li>
+          </ul>
+        </div>
+        <div class="player" data-video aria-label="Video of Vidro: the glass cursor over text, buttons and a window, and its settings">
+          <video src="/media/vidro-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        </div>
+        <div class="buy">
+          <div class="buy-actions">
+            <div class="price">Free</div>
+            <a class="pill" href="{{VIDRO_DL}}" data-trial="Vidro" data-mac-only>Download Vidro free</a>
+            <a class="pill" href="/download/vidro/" data-phone-only hidden>Get Vidro on your Mac</a>
+            <a class="pill ghost" href="/download/vidro/" data-mac-only>Instructions</a>
+          </div>
+          <div class="buy-meta">
+            <p class="req-inline"><b>macOS 15 or later.</b> Apple silicon. Needs Screen Recording permission.</p>
+            <div class="terms"><span>Free</span><span>No account</span><span>Your screen stays on your Mac</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="bundle-band" id="bundle">
     <div class="wrap">
       <div class="band">
@@ -538,11 +575,16 @@ footer nav a{color:var(--ink-2)}
           <li><b>ReelScroll:</b> macOS 13 or later, on Apple silicon or Intel.</li>
           <li><b>Cena:</b> macOS 26 or later, on a Mac with Apple silicon.</li>
           <li><b>SoundOut:</b> macOS 14.4 or later, on a Mac with Apple silicon. It needs BlackHole, a free sound driver.</li>
+          <li><b>Vidro:</b> macOS 15 or later, on a Mac with Apple silicon.</li>
         </ul>
       </details>
       <details>
         <summary>Why does Cena ask to control my Mac?</summary>
         <p>Cena moves and resizes the windows of other apps. macOS allows that only after you turn Cena on in System Settings &gt; Privacy &amp; Security. Without it, Cena still opens and quits apps, but it cannot put the windows back in place. Cena never force quits an app: an app with unsaved work asks you first.</p>
+      </details>
+      <details>
+        <summary>Why does Vidro need Screen Recording?</summary>
+        <p>Glass shows what is behind it. Vidro reads the pixels under the cursor to bend them. The image stays in memory on your Mac. It is never saved or sent.</p>
       </details>
       <details>
         <summary>Why does SoundOut need BlackHole?</summary>
@@ -562,7 +604,7 @@ footer nav a{color:var(--ink-2)}
 
 <footer>
   <div class="wrap">
-    <p><span>Prices in US dollars. In Brazil, checkout shows the price in reais.</span> Gist, ReelScroll and Cena are free. Taxes may apply depending on where you live. Grabb uses yt-dlp, FFmpeg and Deno under their own licenses.</p>
+    <p><span>Prices in US dollars. In Brazil, checkout shows the price in reais.</span> Gist, ReelScroll, Cena and Vidro are free. Taxes may apply depending on where you live. Grabb uses yt-dlp, FFmpeg and Deno under their own licenses.</p>
     {{FOOTER_ROW}}
   </div>
 </footer>
